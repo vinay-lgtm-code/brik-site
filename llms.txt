@@ -2,7 +2,7 @@
 
 > Brik redesigns business processes and builds AI agents for small and mid-sized businesses.
 
-Brik maps how work moves across commercial, operations, finance, and service teams; connects data across existing point solutions; and helps leaders make decisions with shared context. The team clarifies responsibilities and human review boundaries before automating workflows.
+Brik is operated by Legaci Labs, Inc., based in Everett, Washington. It helps teams discover and prioritize high-value use cases, map how work moves across commercial, operations, finance, and service, connect data across existing point solutions, build and roll out agents with the team, and measure outcomes. The team clarifies responsibilities and human review boundaries before automating workflows.
 
 ## Site
 
