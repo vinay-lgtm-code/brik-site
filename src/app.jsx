@@ -16,7 +16,7 @@ const App = () => {
 
   // Track active section as user scrolls
   React.useEffect(() => {
-    const ids = ['home','industries','how','audit','contact'];
+    const ids = ['home','industries','how','compliance','audit','contact'];
     const onScroll = () => {
       const y = window.scrollY + 120;
       let cur = 'home';
@@ -41,6 +41,7 @@ const App = () => {
         <HowItWorks/>
         <Industries/>
         <About/>
+        <Compliance/>
         <Faqs onNav={onNav}/>
         <AuditForm/>
         <Contact/>

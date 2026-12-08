@@ -9,7 +9,9 @@ Brik is operated by Legaci Labs, Inc., based in Everett, Washington. It helps te
 - [Home](https://brik.ai/): Brik overview and automation audit.
 - [Process and team design](https://brik.ai/#process-design): Workflow mapping, team responsibilities, and agent boundaries.
 - [How it works](https://brik.ai/#how): Workflow audit, opportunity map, agent deployment, and measurement.
-- [Industries](https://brik.ai/#industries): IT service providers, medical, real estate, professional services, logistics, home services, manufacturing, and aerospace.
+- [Industries](https://brik.ai/#industries): IT service providers, medical, real estate, professional services, logistics, cold chain and regulated distribution, home services, manufacturing, and aerospace.
+- [Built for regulated work](https://brik.ai/#compliance): Workflow mapping, system handoffs, and human review points to help teams assess where automation may fit.
+- Cold chain and regulated distribution: Temperature, batch, expiry and delivery records, traceability requests, deviations, receiving checks, and QA review.
 - IT service providers: Remote ticket triage and approved computer/browser workflows for repeatable low-risk fixes; technicians retain control of access changes and escalations.
 - [About](https://brik.ai/#about): Company and service information.
 - [Frequently asked questions](https://brik.ai/#faq): Answers about audits and automation.

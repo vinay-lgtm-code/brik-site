@@ -25,6 +25,7 @@ const Header = ({ activeSection, onNav }) => {
     { id: 'home', label: 'Home' },
     { id: 'industries', label: 'Industries' },
     { id: 'how', label: 'How It Works' },
+    { id: 'compliance', label: 'Compliance' },
     { id: 'audit', label: 'Audit' },
     { id: 'contact', label: 'Contact' },
   ];
@@ -315,7 +316,8 @@ const IndustryPanel = ({ ind }) => {
       <div className="border-t border-[#0D1B2A]/10 mb-10"/>
 
       <div className="mb-12">
-        <h4 className="font-display text-2xl font-bold text-[#0D1B2A] mb-6">What this looks like in practice</h4>
+        <h4 className={`font-display text-2xl font-bold text-[#0D1B2A] ${ind.practiceNote ? 'mb-2' : 'mb-6'}`}>What this looks like in practice</h4>
+        {ind.practiceNote && <p className="text-sm text-[#0D1B2A]/70 mb-6">{ind.practiceNote}</p>}
         <div className="grid md:grid-cols-3 gap-8">
           {ind.winners.map((w)=>(
             <div key={w.title} className="border-t border-[#0D1B2A]/15 pt-5">
@@ -393,6 +395,38 @@ const About = () => {
   );
 };
 
+const REGULATED_PRACTICES = [
+  ["Map the workflow.", "We map how work moves through your business, the software your team uses, and the handoffs that slow things down."],
+  ["Clarify review points.", "We work with your team to identify which steps need human review or approval before automating a workflow."],
+  ["Prioritize practical opportunities.", "The Automation Opportunity Map ranks candidate workflows by feasibility and effort so your team can decide what to pursue."],
+];
+
+const Compliance = () => (
+  <section id="compliance" aria-labelledby="compliance-title" className="py-20 md:py-28 bg-[#F0F0F0]">
+    <div className="max-w-7xl mx-auto px-5 md:px-8">
+      <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
+        <div className="md:col-span-5">
+          <h2 id="compliance-title" className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight mb-4">Built for regulated work.</h2>
+          <p className="text-[#0D1B2A]/75 text-lg leading-relaxed">For regulated workflows, the audit maps the systems, handoffs and approval points. Your team can use that map to assess where automation may fit.</p>
+        </div>
+        <div className="md:col-span-7">
+          <ul className="space-y-6 border-t border-[#0D1B2A]/15 pt-6">
+            {REGULATED_PRACTICES.map(([title, body]) => (
+              <li key={title} className="flex items-start gap-3">
+                <I.Check size={18} className="tick mt-1 shrink-0"/>
+                <div>
+                  <div className="font-display font-semibold text-[#0D1B2A]">{title}</div>
+                  <p className="text-[#0D1B2A]/70 text-sm leading-relaxed mt-1">{body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
 // ---------- Frequently Asked Questions ----------
 const FAQ_ITEMS = [
   {
@@ -418,6 +452,26 @@ const FAQ_ITEMS = [
   {
     question: "How do you measure the results?",
     answer: "We agree on a baseline and track outcomes that matter to the workflow, such as cycle time, staff hours, handoffs, and errors. We review the measured results with you and use them to decide what to improve or automate next.",
+  },
+  {
+    question: "Can your agents work inside a GDP, IFS or ISO 9001 quality system?",
+    answer: "We start by mapping your existing workflow, systems and approval steps. Your qualified team can assess where automation may fit inside its quality system.",
+  },
+  {
+    question: "Where is our data processed and stored?",
+    answer: "The website's Privacy Policy lists current hosting providers. For project data, confirm the specific handling and hosting details with us before sharing sensitive or confidential information.",
+  },
+  {
+    question: "Does the EU AI Act apply to the agents you build?",
+    answer: "It depends on the agent's intended use. We can map the workflow and identify questions for your qualified legal or compliance adviser to assess before deployment.",
+  },
+  {
+    question: "Can we prove later what an agent did?",
+    answer: "We map the records your current systems produce and agree which actions need human review. The records available depend on the tools and workflow.",
+  },
+  {
+    question: "Are you GDP or IFS certified?",
+    answer: "No. Brik is not GDP, IFS or ISO 9001 certified. These certifications apply to operators. Your organization remains responsible for its quality system and approvals.",
   },
 ];
 
@@ -458,6 +512,7 @@ const Faqs = ({ onNav }) => (
 const INDUSTRY_OPTIONS = [
   'Legal / Accounting / Financial Services',
   'Logistics & Transportation',
+  'Cold Chain / Pharma / Food Distribution',
   'Home Services & Trades',
   'Manufacturing',
   'Medical & Dental Practice',
@@ -541,6 +596,7 @@ const AuditForm = () => {
                 "Detailed map of your highest-leverage workflows",
                 "ROI estimate for each automation opportunity",
                 "Honest assessment of feasibility and effort",
+                "Regulated readiness check: where the EU AI Act, GDPR and NIS2 apply to the workflows we map",
                 "You keep the report, even if you don't hire us",
               ].map((t)=>(
                 <li key={t} className="flex items-start gap-2"><I.Check size={16} className="tick mt-0.5 shrink-0"/> {t}</li>
@@ -727,6 +783,7 @@ const Footer = ({ onNav }) => {
     { id: 'home', label: 'Home' },
     { id: 'industries', label: 'Industries' },
     { id: 'how', label: 'How It Works' },
+    { id: 'compliance', label: 'Compliance' },
     { id: 'audit', label: 'Audit' },
     { id: 'contact', label: 'Contact' },
   ];
@@ -756,4 +813,4 @@ const Footer = ({ onNav }) => {
   );
 };
 
-Object.assign(window, { Header, Hero, HERO_VARIANTS, Problem, HowItWorks, Industries, About, AuditForm, Contact, Footer, BrikLogo });
+Object.assign(window, { Header, Hero, HERO_VARIANTS, Problem, HowItWorks, Industries, About, Compliance, AuditForm, Contact, Footer, BrikLogo });
