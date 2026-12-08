@@ -75,8 +75,49 @@
     });
   };
 
+  // ---------- Where analytics may run ----------
+  // Only the live sites send data. Previews (v0, Vercel, Cloudflare Pages),
+  // localhost and any other host still show the banner, so the consent flow
+  // can be tested, but never load a tracker.
+  const host = window.location.hostname;
+  const ANALYTICS_HOSTS = new Set(['brik.ai', 'www.brik.ai', 'getlegaci.com', 'www.getlegaci.com']);
+  const CLARITY_HOSTS = new Set(['brik.ai', 'www.brik.ai']);
+  const CLARITY_PROJECT_ID = 'zpz6fcgj6o';
+  const analyticsAllowed = ANALYTICS_HOSTS.has(host);
+
+  // ---------- Microsoft Clarity (brik.ai only) ----------
+  let clarityStarted = false;
+
+  const setClarityConsent = (granted) => {
+    if (!window.clarity) return;
+    window.clarity('consentv2', {
+      ad_Storage: 'denied',
+      analytics_Storage: granted ? 'granted' : 'denied',
+    });
+  };
+
+  const startClarity = () => {
+    if (!CLARITY_HOSTS.has(host)) return;
+    if (!clarityStarted) {
+      clarityStarted = true;
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", CLARITY_PROJECT_ID);
+    } else {
+      // Accepted again after declining on this same page.
+      window.clarity('start');
+    }
+    setClarityConsent(true);
+  };
+
+  const stopClarity = () => {
+    if (!clarityStarted) return;
+    // Denied consent only switches Clarity to cookieless mode and clears its
+    // cookies; 'stop' is what actually ends recording and data collection.
+    setClarityConsent(false);
+    window.clarity('stop');
+  };
+
   // ---------- Consent ----------
-  // PostHog only loads after the visitor accepts. The choice is stored locally,
+  // Analytics only load after the visitor accepts. The choice is stored locally,
   // and window.brikConsent.open() reopens the banner so it can be changed.
   const CONSENT_KEY = 'brik-analytics-consent';
   const BANNER_ID = 'brik-consent-banner';
@@ -99,7 +140,14 @@
   };
 
   const startPostHog = () => {
-    if (posthogStarted) return;
+    if (posthogStarted) {
+      // Accepted again after declining on this same page.
+      if (window.posthog?.__loaded && window.posthog.has_opted_out_capturing()) {
+        window.posthog.opt_in_capturing();
+        window.posthog.startSessionRecording();
+      }
+      return;
+    }
     posthogStarted = true;
     initializePostHog().catch(reportConfigurationError);
   };
@@ -110,6 +158,20 @@
     window.posthog.opt_out_capturing();
   };
 
+  const startAnalytics = () => {
+    if (!analyticsAllowed) {
+      if (isDevelopment || debugEnabled) console.info(`[brik] Analytics consent recorded; trackers are disabled on ${host}.`);
+      return;
+    }
+    startPostHog();
+    startClarity();
+  };
+
+  const stopAnalytics = () => {
+    stopPostHog();
+    stopClarity();
+  };
+
   const closeBanner = () => {
     document.getElementById(BANNER_ID)?.remove();
   };
@@ -117,8 +179,8 @@
   const choose = (value) => {
     writeConsent(value);
     closeBanner();
-    if (value === 'granted') startPostHog();
-    else stopPostHog();
+    if (value === 'granted') startAnalytics();
+    else stopAnalytics();
   };
 
   const buttonStyle = (primary) => [
@@ -174,6 +236,6 @@
   window.brikConsent = { open: showBanner, get: readConsent };
 
   const savedConsent = readConsent();
-  if (savedConsent === 'granted') startPostHog();
+  if (savedConsent === 'granted') startAnalytics();
   else if (savedConsent !== 'denied') showBanner();
 })();
