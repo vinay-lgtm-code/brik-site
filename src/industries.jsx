@@ -1,5 +1,6 @@
-// Eight industries for Brik, in tab order: legal, logistics and transportation,
-// home services and trades, manufacturing, medical and dental, aerospace, real estate, IT services.
+// Nine industries for Brik, in tab order: legal, logistics and transportation,
+// cold chain and regulated distribution, home services and trades, manufacturing,
+// medical and dental, aerospace, real estate, and IT services.
 // Each: id, name, hook, iconKey, accent, narrative (3 paragraphs), winners (3), workflows (8).
 
 const INDUSTRIES = [
@@ -151,6 +152,76 @@ const INDUSTRIES = [
         manual: "Receiving staff log trailer arrivals by hand and reconcile them against purchase orders.",
         agent: "Agent matches inbound appointments to purchase orders and flags discrepancies at the dock door.",
         impact: "Dock check-in time down sharply"
+      }
+    ]
+  },
+  {
+    id: "coldchain",
+    name: "Cold Chain & Regulated Distribution",
+    hook: "Temperature, batch and expiry records decide whether goods can ship. Agents should keep those records complete.",
+    iconKey: "Truck",
+    accent: "#00B4D8",
+    practiceNote: "Example workflows.",
+    narrative: [
+      "Cold chain warehouses, pharma distributors and food logistics operators work under good distribution practice, food safety rules and customer audits. Every pallet carries a trail: receiving temperature, lot number, expiry date, storage zone, transport logger data and proof of delivery. When something goes wrong, someone rebuilds that trail by hand from the WMS, logger exports and email.",
+      "AI agents can collect those records as events happen, draft the deviation or trace report, and send it to the person who signs off. Quality decisions stay with your qualified staff. The agent does the searching, matching and paperwork, and logs every step it takes."
+    ],
+    winners: [
+      {
+        title: "Excursions written up in the same shift.",
+        body: "When a temperature alarm fires, an agent pulls the logger and WMS data for the affected lots and drafts the deviation record. QA reviews and decides."
+      },
+      {
+        title: "Trace requests answered from one place.",
+        body: "An agent builds a one-step-back, one-step-forward trace for any lot, with the source records attached."
+      },
+      {
+        title: "Audit evidence ready before the auditor arrives.",
+        body: "An agent collects SOP versions, training records and logs into an indexed pack for QA to check."
+      }
+    ],
+    workflows: [
+      {
+        title: "Temperature excursion review",
+        impact: "Deviations drafted the same shift",
+        manual: "After an alarm, staff export logger data and write up the deviation.",
+        agent: "Agent pulls logger and WMS data for the affected lots, drafts the deviation record with a timeline, and routes it to QA for disposition."
+      },
+      {
+        title: "Lot traceability requests",
+        impact: "Traces built from source records",
+        manual: "Staff search the WMS, transport records and email when a customer or inspector asks.",
+        agent: "Agent builds the one-step-back, one-step-forward trace for a lot, with the source records attached."
+      },
+      {
+        title: "Mock recalls",
+        impact: "Recall drills run on a schedule",
+        manual: "Recall drills take days and happen rarely.",
+        agent: "Agent runs mock recalls on a schedule, lists the affected shipments and customers, and flags gaps in the record."
+      },
+      {
+        title: "Regulated receiving checks",
+        impact: "Failed deliveries held for review",
+        manual: "Staff check arrival temperature, expiry and supplier documents against the PO.",
+        agent: "Agent checks each delivery against the PO and spec and puts failures on hold in the WMS until a person approves."
+      },
+      {
+        title: "Customer and supplier licence checks",
+        impact: "Expired licences flagged before shipping",
+        manual: "Staff check by hand that buyers are licensed to receive medicines or controlled goods.",
+        agent: "Agent checks licences against official registers and flags any that are expired or missing before an order ships."
+      },
+      {
+        title: "Audit evidence packs",
+        impact: "Evidence gathered for QA review",
+        manual: "Before an audit, staff gather SOPs, training records and logs from many places.",
+        agent: "Agent builds an indexed evidence pack from your systems for QA to review."
+      },
+      {
+        title: "Cold chain delivery records",
+        impact: "Logger data attached to each delivery",
+        manual: "Staff match route temperature data to deliveries after the fact.",
+        agent: "Agent matches logger data to each delivery and attaches it to the proof of delivery record."
       }
     ]
   },

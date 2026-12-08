@@ -7,6 +7,7 @@ const SCENE_ORDER = ['office', 'logistics', 'hospital', 'law', 'factory'];
 const INDUSTRY_SCENES = {
   proservices: 'law',
   logistics: 'logistics',
+  coldchain: 'logistics',
   homeservices: 'logistics',
   manufacturing: 'factory',
   medical: 'hospital',
