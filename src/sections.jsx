@@ -750,7 +750,7 @@ const Contact = () => {
                   <span className="mt-1 text-[#06D6A0]"><I.Mail/></span>
                   <div>
                     <div className="text-white/55 text-sm">Email</div>
-                    <a className="font-display text-xl font-semibold hover:text-[#06D6A0] transition" href="mailto:hello@brik.ai">hello@brik.ai</a>
+                    <a className="font-display text-xl font-semibold hover:text-[#06D6A0] transition" href="mailto:vinay@getlegaci.com">vinay@getlegaci.com</a>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
