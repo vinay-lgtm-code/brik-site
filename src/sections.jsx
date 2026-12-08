@@ -50,7 +50,7 @@ const Header = ({ activeSection, onNav }) => {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <button onClick={()=>onNav('audit')} className="hidden md:inline-flex items-center gap-2 btn-green px-4 py-2.5 rounded-xl text-sm whitespace-nowrap">
+          <button onClick={()=>onNav('audit')} className="hidden lg:inline-flex items-center gap-2 btn-green px-4 py-2.5 rounded-xl text-sm whitespace-nowrap">
             Get your audit <I.ArrowRight size={16}/>
           </button>
           <button onClick={()=>setOpen(o=>!o)} className={`md:hidden p-2 rounded-lg ${scrolled ? 'border border-black/10 text-[#0D1B2A]' : 'border border-white/30 text-white'}`} aria-label="Menu">
@@ -566,7 +566,7 @@ const AuditForm = () => {
 
   if (submitted) {
     return (
-      <section id="audit" className="py-20 md:py-28 bg-[#06D6A0]">
+      <section id="audit" className="py-20 md:py-28 bg-[#06D6A0] ph-no-capture">
         <div className="max-w-3xl mx-auto px-5 md:px-8 text-center text-[#0D1B2A]">
           <div className="inline-flex w-16 h-16 rounded-2xl bg-[#0D1B2A] text-[#06D6A0] items-center justify-center mb-5">
             <I.Check size={32}/>
@@ -605,7 +605,7 @@ const AuditForm = () => {
           </div>
 
           <div className="md:col-span-7">
-            <form onSubmit={submit} className="card p-6 md:p-8" noValidate>
+            <form onSubmit={submit} className="card p-6 md:p-8 ph-no-capture" noValidate>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="audit-name" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">Full name *</label>
@@ -712,7 +712,7 @@ const Contact = () => {
             </p>
 
             {sent ? (
-              <div className="card p-6">
+              <div className="card p-6 ph-no-capture">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="text-[#04754f]"><I.Check/></span>
                   <h4 className="font-display font-bold text-lg text-[#0D1B2A]">Message received.</h4>
@@ -720,7 +720,7 @@ const Contact = () => {
                 <p className="text-sm text-[#0D1B2A]/70">We&apos;ll reply to {form.email} shortly.</p>
               </div>
             ) : (
-              <form onSubmit={submit} className="card p-6 space-y-4" noValidate>
+              <form onSubmit={submit} className="card p-6 space-y-4 ph-no-capture" noValidate>
                 <div>
                   <label htmlFor="contact-name" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">Name</label>
                   <input id="contact-name" className={`field ${errors.name?'field-error':''}`} value={form.name} onChange={e=>set('name',e.target.value)}/>
