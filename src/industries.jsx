@@ -1,5 +1,5 @@
-// Seven industries for Brik, in tab order: legal, logistics and transportation,
-// home services and trades, manufacturing, medical and dental, aerospace, real estate.
+// Eight industries for Brik, in tab order: legal, logistics and transportation,
+// home services and trades, manufacturing, medical and dental, aerospace, real estate, IT services.
 // Each: id, name, hook, iconKey, accent, narrative (3 paragraphs), winners (3), workflows (8).
 
 const INDUSTRIES = [
@@ -531,6 +531,82 @@ const INDUSTRIES = [
         manual: "Staff match invoices to work orders by hand.",
         agent: "Agent matches invoices automatically, flags discrepancies, and queues approvals.",
         impact: "Accounts payable throughput up 3x"
+      }
+    ]
+  },
+  {
+    id: "itservices",
+    name: "IT Service Providers",
+    hook: "Resolve more support requests remotely with the team you already have.",
+    iconKey: "Monitor",
+    accent: "#3A86FF",
+    narrative: [
+      "IT service providers and MSPs handle a steady flow of tickets across PSA, RMM, identity, monitoring, remote support, and knowledge-base tools. Technicians lose time reconstructing context and repeating browser-based checks.",
+      "With approved computer and browser use, AI agents can gather diagnostics, follow documented runbooks, and complete low-risk, repeatable steps remotely. They log each action and pause for technician review before changing access, credentials, or data.",
+      "The aim is faster customer support and more issues resolved by the current team, without increasing headcount. People keep control of escalation, judgment, and sensitive changes."
+    ],
+    winners: [
+      {
+        title: "Context before first response",
+        body: "An agent can assemble ticket history, endpoint status, alerts, and the relevant runbook before a technician begins."
+      },
+      {
+        title: "Repeatable fixes, handled remotely",
+        body: "For known issues, an agent can follow an approved computer/browser workflow, confirm the result, and document its steps; risky changes wait for technician approval."
+      },
+      {
+        title: "More coverage from the same team",
+        body: "Automate routine triage, status updates, and follow-ups so technicians can focus on complex incidents and support more customers without extra headcount."
+      }
+    ],
+    workflows: [
+      {
+        title: "Ticket triage and enrichment",
+        manual: "Technicians switch between PSA, RMM, monitoring, and documentation tools to reconstruct context.",
+        agent: "Agent gathers ticket history, device details, related alerts, and the matching runbook into a triage summary.",
+        impact: "Faster first useful response"
+      },
+      {
+        title: "Computer/browser troubleshooting",
+        manual: "Technicians repeat the same checks in remote support tools and admin portals.",
+        agent: "Agent follows approved read-only browser checks and shares findings before any sensitive action.",
+        impact: "Less time on routine diagnostics"
+      },
+      {
+        title: "Known-issue remote fixes",
+        manual: "A technician handles every repeatable fix step by step.",
+        agent: "Agent completes approved low-risk steps remotely, verifies the result, and logs what it changed.",
+        impact: "More routine requests resolved per technician"
+      },
+      {
+        title: "Access request review",
+        manual: "Staff verify approvals and update access across separate admin consoles.",
+        agent: "Agent checks the request against policy and prepares the change; a technician confirms before permissions change.",
+        impact: "Clearer approvals and audit trail"
+      },
+      {
+        title: "Monitoring alert triage",
+        manual: "Technicians sort duplicate alerts and create tickets manually.",
+        agent: "Agent groups related alerts, adds affected asset context, and drafts a prioritized ticket.",
+        impact: "Fewer duplicate investigations"
+      },
+      {
+        title: "Customer status updates",
+        manual: "Technicians pause investigation to write updates or chase missing details.",
+        agent: "Agent drafts status messages and requests required information for technician review.",
+        impact: "Fewer manual follow-ups"
+      },
+      {
+        title: "Escalation handoffs",
+        manual: "Tickets reach the next tier without full troubleshooting history.",
+        agent: "Agent summarizes the issue, customer impact, and steps already attempted.",
+        impact: "Less re-triage between support tiers"
+      },
+      {
+        title: "After-hours intake",
+        manual: "On-call staff triage each incoming request from scratch.",
+        agent: "Agent collects symptoms and business impact, then routes according to the escalation policy.",
+        impact: "Faster, more consistent triage"
       }
     ]
   }

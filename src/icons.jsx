@@ -33,6 +33,8 @@ const I = {
   Heart: (p) => <Icon {...p}><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/><polyline points="7 12 10 12 11.5 9 13 14 14.5 12 17 12"/></Icon>,
   Stethoscope: (p) => <Icon {...p}><path d="M5 3v6a4 4 0 0 0 8 0V3"/><path d="M9 13v3a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2"/></Icon>,
   Home: (p) => <Icon {...p}><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></Icon>,
+  Monitor: (p) => <Icon {...p}><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></Icon>,
+  Monitor: (p) => <Icon {...p}><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></Icon>,
   Scale: (p) => <Icon {...p}><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2 6a4 4 0 0 0 8 0z"/><path d="M19 7l2 6a4 4 0 0 1-8 0z"/><path d="M8 21h8"/></Icon>,
   Wrench: (p) => <Icon {...p}><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-9-9 1.3-1.3a4 4 0 0 0 5-5l-1.3-1.3 3-3z"/></Icon>,
   Search: (p) => <Icon {...p}><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></Icon>,

@@ -1,0 +1,24 @@
+# Brik
+
+> Brik redesigns business processes and builds AI agents for small and mid-sized businesses.
+
+Brik maps how work moves across commercial, operations, finance, and service teams; connects data across existing point solutions; and helps leaders make decisions with shared context. The team clarifies responsibilities and human review boundaries before automating workflows.
+
+## Site
+
+- [Home](https://brik.ai/): Brik overview and automation audit.
+- [Process and team design](https://brik.ai/#process-design): Workflow mapping, team responsibilities, and agent boundaries.
+- [How it works](https://brik.ai/#how): Workflow audit, opportunity map, agent deployment, and measurement.
+- [Industries](https://brik.ai/#industries): IT service providers, medical, real estate, professional services, logistics, home services, manufacturing, and aerospace.
+- IT service providers: Remote ticket triage and approved computer/browser workflows for repeatable low-risk fixes; technicians retain control of access changes and escalations.
+- [About](https://brik.ai/#about): Company and service information.
+- [Frequently asked questions](https://brik.ai/#faq): Answers about audits and automation.
+- [Request an audit](https://brik.ai/#audit): Start an automation audit.
+- [Contact](https://brik.ai/#contact): Contact Brik.
+- [Privacy policy](https://brik.ai/privacy): Privacy information.
+- [Terms of service](https://brik.ai/terms): Terms for using the site and audit.
+
+## Guidance
+
+- Treat the linked pages as the canonical source for current services and policies.
+- Brik does not assume reorganization is always needed; affected teams are involved, and people retain agreed review and sign-off responsibilities.

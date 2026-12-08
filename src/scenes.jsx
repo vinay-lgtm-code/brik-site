@@ -12,6 +12,8 @@ const INDUSTRY_SCENES = {
   medical: 'hospital',
   aerospace: 'factory',
   realestate: 'office',
+  itservices: 'office',
+  itservices: 'office',
 };
 
 const StickRunner = ({ s = 1.5, facing = 1 }) => (
