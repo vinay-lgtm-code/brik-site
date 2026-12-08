@@ -806,6 +806,7 @@ const Footer = ({ onNav }) => {
           <div className="flex gap-5">
             <a href="/privacy.html" className="hover:text-white">Privacy Policy</a>
             <a href="/terms.html" className="hover:text-white">Terms of Service</a>
+            <button type="button" onClick={()=>window.brikConsent?.open()} className="hover:text-white">Cookie settings</button>
           </div>
         </div>
       </div>
