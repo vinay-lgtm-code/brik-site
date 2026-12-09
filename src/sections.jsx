@@ -52,7 +52,7 @@ const Header = ({ activeSection, onNav }) => {
         </nav>
         <div className="flex items-center gap-2">
           <button onClick={()=>onNav('audit')} className="hidden lg:inline-flex items-center gap-2 btn-green px-4 py-2.5 rounded-xl text-sm whitespace-nowrap">
-            Get your audit <I.ArrowRight size={16}/>
+            Get your free live build <I.ArrowRight size={16}/>
           </button>
           <button onClick={()=>setOpen(o=>!o)} className={`md:hidden p-2 rounded-lg ${scrolled ? 'border border-black/10 text-[#0D1B2A]' : 'border border-white/30 text-white'}`} aria-label="Menu">
             {open ? <I.Close/> : <I.Menu/>}
@@ -65,7 +65,7 @@ const Header = ({ activeSection, onNav }) => {
             <a key={l.id} href={`#${l.id}`} onClick={(e)=>{e.preventDefault(); onNav(l.id); setOpen(false);}} className="block py-2.5 text-[#0D1B2A]/80 font-medium">{l.label}</a>
           ))}
           <button onClick={()=>{onNav('audit'); setOpen(false);}} className="mt-2 w-full btn-green px-4 py-3 rounded-xl text-sm flex items-center justify-center gap-2">
-            Get your automation audit <I.ArrowRight size={16}/>
+            Get your free live build <I.ArrowRight size={16}/>
           </button>
         </div>
       )}
@@ -79,21 +79,21 @@ const HERO_VARIANTS = {
     h1a: "Get your team's week\u00a0back",
     h1b: "from admin work that never ends.",
     sub: "Brik redesigns your business processes and builds the AI agents that run them. The result is shorter cycle times, fewer handoffs, and teams freed from repeat work.",
-    primary: "Get your automation audit",
+    primary: "Get your free live build",
     secondary: "See workflows for your industry",
   },
   partner: {
     h1a: "AI that works with your team,",
     h1b: "built for the people doing the work.",
     sub: "Brik is an AI studio founded by engineers from Google and Meta. We help dental and medical offices, real estate firms, law and accounting practices, logistics operators, home service contractors, manufacturers, and aerospace suppliers automate the slow, repetitive parts of the day. Your people stay in charge of the decisions.",
-    primary: "Get your automation audit",
+    primary: "Get your free live build",
     secondary: "See workflows for your industry",
   },
   unlock: {
     h1a: "Recover the hours your business",
     h1b: "is already paying for.",
     sub: "Every office, firm, shop, and crew loses hours to spreadsheets, PDFs, and inboxes. Brik finds those hours, gives them back to your team, and keeps the software you already use. An audit maps exactly where your time goes.",
-    primary: "Get your automation audit",
+    primary: "Get your free live build",
     secondary: "See workflows for your industry",
   },
 };
@@ -356,6 +356,7 @@ const IndustryPanel = ({ ind }) => {
   );
 };
 
+// Collapsed view: 3 cards on mobile, 4 from md up so the two-column grid is full.
 const WORKFLOW_PREVIEW_COUNT = 3;
 
 const WorkflowList = ({ workflows }) => {
@@ -369,13 +370,13 @@ const WorkflowList = ({ workflows }) => {
     wasExpanded.current = expanded;
   }, [expanded]);
 
-  const visible = expanded ? workflows : workflows.slice(0, WORKFLOW_PREVIEW_COUNT);
+  const visible = expanded ? workflows : workflows.slice(0, WORKFLOW_PREVIEW_COUNT + 1);
   return (
     <div>
       <h4 className="font-display text-2xl font-bold text-[#0D1B2A] mb-6">Workflows we would automate first</h4>
       <div id="industry-workflows" className="grid md:grid-cols-2 gap-4">
-        {visible.map((w)=>(
-          <div key={w.title} className="wf p-5">
+        {visible.map((w, i)=>(
+          <div key={w.title} className={`wf p-5 ${!expanded && i >= WORKFLOW_PREVIEW_COUNT ? 'hidden md:block' : ''}`}>
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 md:gap-3 mb-3">
               <h5 className="font-display font-bold text-[#0D1B2A] leading-snug">{w.title}</h5>
               <span className="text-sm font-semibold text-[#04754f] md:text-right">{w.impact}</span>
@@ -535,7 +536,7 @@ const Faqs = ({ onNav }) => (
               How it works <I.ArrowRight size={16}/>
             </button>
             <button type="button" onClick={() => onNav('audit')} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#0D1B2A]/15 px-4 py-2 text-sm font-medium text-[#0D1B2A] transition-colors hover:bg-[#0D1B2A]/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#04754f] focus-visible:ring-offset-2">
-              Get your audit <I.ArrowRight size={16}/>
+              Get your free live build <I.ArrowRight size={16}/>
             </button>
           </div>
         </div>
@@ -635,7 +636,7 @@ const AuditForm = () => {
         <div className="grid md:grid-cols-12 gap-8">
           <div className="md:col-span-5">
             <h2 className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight mb-5">
-              Get your <span className="text-[#04754f]">automation audit</span>
+              Get your <span className="text-[#04754f]">free live build</span>
             </h2>
             <p className="text-[#0D1B2A]/75 leading-relaxed mb-6">
               Over two weeks, we map how work moves through your business and deliver an Automation Opportunity Map. It shows where AI can save you time and money, with an honest read on feasibility and effort. You keep the report either way.
@@ -773,8 +774,8 @@ const Footer = ({ onNav }) => {
               <a key={l.id} href={`#${l.id}`} onClick={(e)=>{e.preventDefault(); onNav(l.id);}} className="text-sm text-white/70 hover:text-white transition">{l.label}</a>
             ))}
           </nav>
-          <button onClick={()=>onNav('audit')} className="btn-green px-5 py-3 rounded-xl text-sm inline-flex items-center gap-2 self-start md:self-auto">
-            Get your automation audit <I.ArrowRight size={16}/>
+          <button onClick={()=>onNav('audit')} className="whitespace-nowrap btn-green px-5 py-3 rounded-xl text-sm inline-flex items-center gap-2 self-start md:self-auto">
+            Get your free live build <I.ArrowRight size={16}/>
           </button>
         </div>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-6 text-sm text-white/55">
