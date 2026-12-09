@@ -39,6 +39,7 @@ const Header = ({ activeSection, onNav }) => {
         <nav className="hidden md:flex items-center gap-1">
           {links.map(l => (
             <a key={l.id} href={`#${l.id}`}
+               aria-current={activeSection===l.id ? 'location' : undefined}
                onClick={(e)=>{e.preventDefault(); onNav(l.id);}}
                className={`px-3 py-2 text-sm font-medium rounded-lg whitespace-nowrap transition ${
                  scrolled
