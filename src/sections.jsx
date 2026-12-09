@@ -238,13 +238,13 @@ const HowItWorks = () => {
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <div className="max-w-3xl mb-14">
           <h2 className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight">
-            From audit to automation in <span className="text-[#3A86FF]">90 days</span>.
+            From audit to automation in <span className="text-[#04754f]">90 days</span>.
           </h2>
         </div>
         <div className="grid md:grid-cols-4 gap-8">
           {steps.map((s,i)=>(
             <div key={s.t} className="border-t border-[#0D1B2A]/15 pt-6">
-              <span className="font-display text-sm font-bold text-[#3A86FF]">0{i+1}</span>
+              <span className="font-display text-sm font-bold text-[#04754f]">0{i+1}</span>
               <h3 className="font-display font-bold text-lg text-[#0D1B2A] mt-3 mb-2 leading-snug">{s.t}</h3>
               <p className="text-sm text-[#0D1B2A]/70 leading-relaxed">{s.b}</p>
             </div>
@@ -414,7 +414,7 @@ const Compliance = () => (
           <ul className="space-y-6 border-t border-[#0D1B2A]/15 pt-6">
             {REGULATED_PRACTICES.map(([title, body]) => (
               <li key={title} className="flex items-start gap-3">
-                <I.Check size={18} className="tick mt-1 shrink-0"/>
+                <I.Check size={18} className="text-[#04754f] mt-1 shrink-0"/>
                 <div>
                   <div className="font-display font-semibold text-[#0D1B2A]">{title}</div>
                   <p className="text-[#0D1B2A]/70 text-sm leading-relaxed mt-1">{body}</p>
@@ -483,10 +483,10 @@ const Faqs = ({ onNav }) => (
         <div className="lg:col-span-4 flex flex-col items-start gap-6">
           <h2 id="faq-title" className="font-display text-3xl md:text-4xl font-bold leading-tight text-[#0D1B2A]">Frequently asked questions</h2>
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={() => onNav('how')} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#0D1B2A] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#142436] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A86FF] focus-visible:ring-offset-2">
+            <button type="button" onClick={() => onNav('how')} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#0D1B2A] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#142436] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#04754f] focus-visible:ring-offset-2">
               How it works <I.ArrowRight size={16}/>
             </button>
-            <button type="button" onClick={() => onNav('audit')} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#0D1B2A]/15 px-4 py-2 text-sm font-medium text-[#0D1B2A] transition-colors hover:bg-[#0D1B2A]/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A86FF] focus-visible:ring-offset-2">
+            <button type="button" onClick={() => onNav('audit')} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#0D1B2A]/15 px-4 py-2 text-sm font-medium text-[#0D1B2A] transition-colors hover:bg-[#0D1B2A]/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#04754f] focus-visible:ring-offset-2">
               Get your audit <I.ArrowRight size={16}/>
             </button>
           </div>
@@ -494,9 +494,9 @@ const Faqs = ({ onNav }) => (
         <div className="lg:col-span-8 border-t border-[#0D1B2A]/15">
           {FAQ_ITEMS.map((item) => (
             <details key={item.question} className="faq-item border-b border-[#0D1B2A]/15">
-              <summary className="faq-summary flex min-h-14 cursor-pointer items-center justify-between gap-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3A86FF]">
+              <summary className="faq-summary flex min-h-14 cursor-pointer items-center justify-between gap-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#04754f]">
                 <span className="font-sans text-base md:text-lg font-medium text-[#0D1B2A] text-pretty">{item.question}</span>
-                <I.ArrowDown size={18} className="faq-chevron shrink-0 text-[#3A86FF]"/>
+                <I.ArrowDown size={18} className="faq-chevron shrink-0 text-[#04754f]"/>
               </summary>
               <div className="pb-5 pr-8 md:pr-12">
                 <p className="max-w-2xl text-sm md:text-base leading-relaxed text-[#0D1B2A]/70">{item.answer}</p>
@@ -587,7 +587,7 @@ const AuditForm = () => {
         <div className="grid md:grid-cols-12 gap-8">
           <div className="md:col-span-5">
             <h2 className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight mb-5">
-              Get your <span className="text-[#3A86FF]">automation audit</span>
+              Get your <span className="text-[#04754f]">automation audit</span>
             </h2>
             <p className="text-[#0D1B2A]/75 leading-relaxed mb-6">
               Over two weeks, we map how work moves through your business and deliver an Automation Opportunity Map. It shows where AI can save you time and money, with an honest read on feasibility and effort. You keep the report either way.
@@ -600,7 +600,7 @@ const AuditForm = () => {
                 "Regulated readiness check: where the EU AI Act, GDPR and NIS2 apply to the workflows we map",
                 "You keep the report, even if you don't hire us",
               ].map((t)=>(
-                <li key={t} className="flex items-start gap-2"><I.Check size={16} className="tick mt-0.5 shrink-0"/> {t}</li>
+                <li key={t} className="flex items-start gap-2"><I.Check size={16} className="text-[#04754f] mt-0.5 shrink-0"/> {t}</li>
               ))}
             </ul>
           </div>
