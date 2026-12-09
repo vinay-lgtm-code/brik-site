@@ -558,7 +558,7 @@ const AuditForm = () => {
       if (!r.ok) throw new Error((await r.json().catch(()=>({}))).error || 'Failed to send');
       setSubmitted(true);
     } catch (err) {
-      setSendError(err.message || 'Something went wrong. Please try again or email contact@getlegaci.com directly.');
+      setSendError(err.message || 'Something went wrong. Please try again or email vinay@getlegaci.com directly.');
     } finally {
       setSubmitting(false);
     }
@@ -669,113 +669,40 @@ const AuditForm = () => {
 };
 
 // ---------- Contact ----------
-const Contact = () => {
-  const [form, setForm] = React.useState({name:'', email:'', message:''});
-  const [errors, setErrors] = React.useState({});
-  const [sent, setSent] = React.useState(false);
-  const set = (k,v) => setForm(f => ({...f, [k]:v}));
-  const [submitting, setSubmitting] = React.useState(false);
-  const [sendError, setSendError] = React.useState('');
-  const submit = async (ev) => {
-    ev.preventDefault();
-    const e = {};
-    if (!form.name.trim()) e.name = 'Required';
-    if (!form.email.trim()) e.email = 'Required';
-    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email)) e.email = 'Enter a valid email';
-    if (!form.message.trim()) e.message = 'Required';
-    setErrors(e);
-    if (Object.keys(e).length !== 0) return;
-    setSubmitting(true); setSendError('');
-    try {
-      const r = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ formType: 'contact', ...form }),
-      });
-      if (!r.ok) throw new Error((await r.json().catch(()=>({}))).error || 'Failed to send');
-      setSent(true);
-    } catch (err) {
-      setSendError(err.message || 'Something went wrong. Please try again or email contact@getlegaci.com directly.');
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  return (
-    <section id="contact" className="py-20 md:py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-5 md:px-8">
-        <div className="grid md:grid-cols-2 gap-10">
-          <div>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight mb-5">Let&apos;s talk.</h2>
-            <p className="text-[#0D1B2A]/75 leading-relaxed max-w-md mb-8">
-              Ready for the audit, or not sure whether AI fits your operation yet? Send us a note, and an engineer will reply.
-            </p>
-
-            {sent ? (
-              <div className="card p-6 ph-no-capture" data-clarity-mask="True">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-[#04754f]"><I.Check/></span>
-                  <h4 className="font-display font-bold text-lg text-[#0D1B2A]">Message received.</h4>
-                </div>
-                <p className="text-sm text-[#0D1B2A]/70">We&apos;ll reply to {form.email} shortly.</p>
-              </div>
-            ) : (
-              <form onSubmit={submit} className="card p-6 space-y-4 ph-no-capture" data-clarity-mask="True" noValidate>
-                <div>
-                  <label htmlFor="contact-name" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">Name</label>
-                  <input id="contact-name" className={`field ${errors.name?'field-error':''}`} value={form.name} onChange={e=>set('name',e.target.value)}/>
-                  {errors.name && <p className="text-xs text-[#E5484D] mt-1">{errors.name}</p>}
-                </div>
-                <div>
-                  <label htmlFor="contact-email" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">Email</label>
-                  <input id="contact-email" type="email" className={`field ${errors.email?'field-error':''}`} value={form.email} onChange={e=>set('email',e.target.value)}/>
-                  {errors.email && <p className="text-xs text-[#E5484D] mt-1">{errors.email}</p>}
-                </div>
-                <div>
-                  <label htmlFor="contact-message" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">Message</label>
-                  <textarea id="contact-message" className={`field min-h-[120px] ${errors.message?'field-error':''}`} value={form.message} onChange={e=>set('message',e.target.value)}/>
-                  {errors.message && <p className="text-xs text-[#E5484D] mt-1">{errors.message}</p>}
-                </div>
-                <button type="submit" disabled={submitting} className="btn-green w-full px-5 py-3 rounded-xl inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">{submitting ? 'Sending…' : (<>Send message <I.ArrowRight size={16}/></>)}</button>
-                {sendError && <p className="text-sm text-[#E5484D]">{sendError}</p>}
-                <p className="text-xs text-[#0D1B2A]/60">We use your details only to respond to your message. <a href="/privacy.html" className="underline">Privacy policy</a></p>
-              </form>
-            )}
-          </div>
-
-          <div>
-            <div className="rounded-2xl p-7 md:p-9 text-white bg-[#0D1B2A] self-start">
-              <ul className="space-y-6">
-                <li className="flex items-start gap-4">
-                  <span className="mt-1 text-[#06D6A0]"><I.Mail/></span>
-                  <div>
-                    <div className="text-white/55 text-sm">Email</div>
-                    <a className="font-display text-xl font-semibold hover:text-[#06D6A0] transition" href="mailto:vinay@getlegaci.com">vinay@getlegaci.com</a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="mt-1 text-[#06D6A0]"><I.Phone/></span>
-                  <div>
-                    <div className="text-white/55 text-sm">Phone</div>
-                    <a className="font-display text-xl font-semibold hover:text-[#06D6A0] transition" href="tel:+14258024744">+1 (425) 802-4744</a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="mt-1 text-[#06D6A0]"><I.Pin/></span>
-                  <div>
-                    <div className="text-white/55 text-sm">Location</div>
-                    <div className="font-display text-xl font-semibold">Seattle, Washington</div>
-                    <div className="text-white/65 text-sm mt-1">Working with clients in the US, UK, and Europe.</div>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+const Contact = () => (
+  <section id="contact" className="py-12 md:py-16 bg-white">
+    <div className="max-w-7xl mx-auto px-5 md:px-8 grid gap-8 lg:grid-cols-12 lg:items-center">
+      <div className="lg:col-span-5">
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-[#0D1B2A] leading-tight mb-2">Prefer to talk first?</h2>
+        <p className="text-[#0D1B2A]/75 leading-relaxed max-w-md">Email or call, and an engineer will reply.</p>
       </div>
-    </section>
-  );
-};
+      <ul className="lg:col-span-7 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-[auto_auto_auto] lg:justify-between text-[#0D1B2A]">
+        <li className="flex items-start gap-3">
+          <span className="mt-0.5 text-[#04754f]"><I.Mail size={20}/></span>
+          <div>
+            <div className="text-[#0D1B2A]/60 text-sm">Email</div>
+            <a className="font-semibold hover:text-[#04754f] transition" href="mailto:vinay@getlegaci.com">vinay@getlegaci.com</a>
+          </div>
+        </li>
+        <li className="flex items-start gap-3">
+          <span className="mt-0.5 text-[#04754f]"><I.Phone size={20}/></span>
+          <div>
+            <div className="text-[#0D1B2A]/60 text-sm">Phone</div>
+            <a className="font-semibold hover:text-[#04754f] transition" href="tel:+14258024744">+1 (425) 802-4744</a>
+          </div>
+        </li>
+        <li className="flex items-start gap-3">
+          <span className="mt-0.5 text-[#04754f]"><I.Pin size={20}/></span>
+          <div>
+            <div className="text-[#0D1B2A]/60 text-sm">Location</div>
+            <div className="font-semibold">Seattle, Washington</div>
+            <div className="text-[#0D1B2A]/70 text-sm mt-0.5 max-w-[14rem]">Working with clients in the US, UK, and Europe.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+);
 
 // ---------- Footer ----------
 const Footer = ({ onNav }) => {
@@ -802,7 +729,10 @@ const Footer = ({ onNav }) => {
           </button>
         </div>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-6 text-sm text-white/55">
-          <div>© 2026 Legaci Labs, Inc Everett, WA</div>
+          <div className="space-y-1">
+            <div>© 2026 Legaci Labs, Inc. · Everett, WA</div>
+            <div>Brik is a product of Legaci Labs, Inc.</div>
+          </div>
           <div className="flex gap-5">
             <a href="/privacy.html" className="hover:text-white">Privacy Policy</a>
             <a href="/terms.html" className="hover:text-white">Terms of Service</a>
