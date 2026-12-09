@@ -32,7 +32,7 @@ async function sendEmail(apiKey, message) {
 function confirmationEmail(formType, name) {
   const firstName = name.split(/\s+/)[0];
   const intro = formType === 'audit'
-    ? 'Thanks for requesting your automation audit. We received your details and will reach out within 24 hours to schedule a short intro call.'
+    ? 'Thanks for requesting your free live build. We will reach out within 24 hours to schedule your 45-minute call. Come with a problem you want solved: we will build an example of the solution, and it is yours to keep.'
     : 'Thanks for reaching out. We received your message and will get back to you soon.';
   const html = `<div style="background:#f8f9fa;padding:24px;font-family:ui-sans-serif,system-ui">
     <div style="max-width:560px;margin:0 auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden">
@@ -48,7 +48,7 @@ function confirmationEmail(formType, name) {
   </div>`;
   const text = `Hi ${firstName},\n\n${intro}\n\nBrik · Seattle, WA`;
   const subject = formType === 'audit'
-    ? 'Your automation audit request'
+    ? 'Your free live build request'
     : 'We received your message';
   return { subject, html, text };
 }
@@ -86,7 +86,7 @@ export default async function handler(req, res) {
         ['Company', body.company],
         ['Industry', body.industry],
         ['Employees', body.employees],
-        ['Repetitive task', body.task],
+        ['Trying to solve', body.task],
         ['Referral source', body.referral],
       ]
     : [
@@ -96,13 +96,13 @@ export default async function handler(req, res) {
       ];
 
   const subject = formType === 'audit'
-    ? `[Brik Audit] ${name}${body.company ? ' · ' + body.company : ''}`
+    ? `[Brik Live Build] ${name}${body.company ? ' · ' + body.company : ''}`
     : `[Brik Contact] ${name}`;
 
   const html = `<div style="background:#f8f9fa;padding:24px;font-family:ui-sans-serif,system-ui">
     <div style="max-width:560px;margin:0 auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden">
       <div style="padding:18px 20px;border-bottom:1px solid #e5e7eb;background:#0D1B2A;color:#fff">
-        <div style="font:600 14px/1.2 ui-sans-serif;letter-spacing:.04em">BRIK · ${escapeHtml(formType.toUpperCase())} FORM</div>
+        <div style="font:600 14px/1.2 ui-sans-serif;letter-spacing:.04em">BRIK · ${formType === 'audit' ? 'LIVE BUILD' : 'CONTACT'} FORM</div>
       </div>
       <table style="width:100%;border-collapse:collapse">${fields.map(([l, v]) => row(l, v)).join('')}</table>
       <div style="padding:14px 20px;border-top:1px solid #e5e7eb;color:#6b7280;font:400 12px/1.4 ui-sans-serif">Submitted via brik.ai · Reply directly to respond to ${escapeHtml(email)}</div>

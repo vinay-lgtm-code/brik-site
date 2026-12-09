@@ -26,7 +26,7 @@ const Header = ({ activeSection, onNav }) => {
     { id: 'industries', label: 'Industries' },
     { id: 'how', label: 'How It Works' },
     { id: 'compliance', label: 'Compliance' },
-    { id: 'audit', label: 'Audit' },
+    { id: 'audit', label: 'Live Build' },
     { id: 'contact', label: 'Contact' },
   ];
 
@@ -39,6 +39,7 @@ const Header = ({ activeSection, onNav }) => {
         <nav className="hidden md:flex items-center gap-1">
           {links.map(l => (
             <a key={l.id} href={`#${l.id}`}
+               aria-current={activeSection===l.id ? 'location' : undefined}
                onClick={(e)=>{e.preventDefault(); onNav(l.id);}}
                className={`px-3 py-2 text-sm font-medium rounded-lg whitespace-nowrap transition ${
                  scrolled
@@ -51,7 +52,7 @@ const Header = ({ activeSection, onNav }) => {
         </nav>
         <div className="flex items-center gap-2">
           <button onClick={()=>onNav('audit')} className="hidden lg:inline-flex items-center gap-2 btn-green px-4 py-2.5 rounded-xl text-sm whitespace-nowrap">
-            Get your audit <I.ArrowRight size={16}/>
+            Free live build in 45 mins <I.ArrowRight size={16}/>
           </button>
           <button onClick={()=>setOpen(o=>!o)} className={`md:hidden p-2 rounded-lg ${scrolled ? 'border border-black/10 text-[#0D1B2A]' : 'border border-white/30 text-white'}`} aria-label="Menu">
             {open ? <I.Close/> : <I.Menu/>}
@@ -64,7 +65,7 @@ const Header = ({ activeSection, onNav }) => {
             <a key={l.id} href={`#${l.id}`} onClick={(e)=>{e.preventDefault(); onNav(l.id); setOpen(false);}} className="block py-2.5 text-[#0D1B2A]/80 font-medium">{l.label}</a>
           ))}
           <button onClick={()=>{onNav('audit'); setOpen(false);}} className="mt-2 w-full btn-green px-4 py-3 rounded-xl text-sm flex items-center justify-center gap-2">
-            Get your automation audit <I.ArrowRight size={16}/>
+            Free live build in 45 mins <I.ArrowRight size={16}/>
           </button>
         </div>
       )}
@@ -75,24 +76,24 @@ const Header = ({ activeSection, onNav }) => {
 // ---------- Hero ----------
 const HERO_VARIANTS = {
   empower: {
-    h1a: "Get your team's week back",
+    h1a: "Get your team's week\u00a0back",
     h1b: "from admin work that never ends.",
-    sub: "Brik redesigns your business processes and builds the AI agents that run them. The result is shorter cycle times, fewer handoffs, and teams freed from repeat work",
-    primary: "Get your automation audit",
+    sub: "Brik redesigns your business processes and builds the AI agents that run them. The result is shorter cycle times, fewer handoffs, and teams freed from repeat work.",
+    primary: "Free live build in 45 mins",
     secondary: "See workflows for your industry",
   },
   partner: {
     h1a: "AI that works with your team,",
     h1b: "built for the people doing the work.",
     sub: "Brik is an AI studio founded by engineers from Google and Meta. We help dental and medical offices, real estate firms, law and accounting practices, logistics operators, home service contractors, manufacturers, and aerospace suppliers automate the slow, repetitive parts of the day. Your people stay in charge of the decisions.",
-    primary: "Get your automation audit",
+    primary: "Free live build in 45 mins",
     secondary: "See workflows for your industry",
   },
   unlock: {
     h1a: "Recover the hours your business",
     h1b: "is already paying for.",
-    sub: "Every office, firm, shop, and crew loses hours to spreadsheets, PDFs, and inboxes. Brik finds those hours, gives them back to your team, and keeps the software you already use. An audit maps exactly where your time goes.",
-    primary: "Get your automation audit",
+    sub: "Every office, firm, shop, and crew loses hours to spreadsheets, PDFs, and inboxes. Brik finds those hours, gives them back to your team, and keeps the software you already use. It starts with a free 45-minute live build.",
+    primary: "Free live build in 45 mins",
     secondary: "See workflows for your industry",
   },
 };
@@ -100,16 +101,14 @@ const HERO_VARIANTS = {
 const Hero = ({ onNav, variantKey = "empower" }) => {
   const v = HERO_VARIANTS[variantKey] || HERO_VARIANTS.empower;
   return (
-    <section id="home" className="relative min-h-[100vh] md:min-h-[92vh] flex items-center text-white overflow-hidden">
-      <HeroScenes/>
-      <div className="absolute inset-0 hero-overlay"/>
-      <div className="relative max-w-7xl mx-auto px-5 md:px-8 pt-28 pb-20 w-full">
+    <section id="home" className="relative min-h-[100vh] md:min-h-[92vh] flex flex-col text-white overflow-hidden bg-[#0D1B2A]">
+      <div className="relative max-w-7xl mx-auto px-5 md:px-8 pt-28 pb-10 xl:pb-20 w-full flex-1 flex items-center">
         <div className="max-w-3xl">
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-5">
-            {v.h1a}<br/>
-            <span className="text-white/70">{v.h1b}</span>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] mb-5">
+            <span className="block text-balance">{v.h1a}</span>
+            <span className="block text-balance text-white/70">{v.h1b}</span>
           </h1>
-          <p className="text-base md:text-lg text-white/85 leading-relaxed max-w-2xl mb-8">
+          <p className="text-base md:text-lg text-white/85 leading-relaxed max-w-2xl text-pretty mb-8">
             {v.sub}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 mb-10">
@@ -127,6 +126,7 @@ const Hero = ({ onNav, variantKey = "empower" }) => {
           </div>
         </div>
       </div>
+      <HeroScenes/>
     </section>
   );
 };
@@ -216,7 +216,7 @@ const ProcessRedesign = ({ onNav }) => {
         <div className="mt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5 border-t border-white/15 pt-6">
           <p className="max-w-2xl text-sm leading-relaxed text-white/65">Start by understanding the process. Then decide together what should change—and what should be automated.</p>
           <button type="button" onClick={() => onNav('audit')} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#06D6A0] px-5 py-3 text-sm font-semibold text-[#062b22] transition-colors hover:bg-[#0bdfa9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D1B2A]">
-            Start with an audit <I.ArrowRight size={16}/>
+            Free live build in 45 mins <I.ArrowRight size={16}/>
           </button>
         </div>
       </div>
@@ -227,8 +227,8 @@ const ProcessRedesign = ({ onNav }) => {
 // ---------- How It Works ----------
 const HowItWorks = () => {
   const steps = [
-    { t: "Workflow Audit", b: "Over two weeks we map your operations: the software you use, where data moves between systems, and the work your team repeats every day. You keep the report whether or not you hire us." },
-    { t: "Opportunity Map", b: "A written report ranks your highest-value automation opportunities by expected savings and effort, so you can see where the money is going." },
+    { t: "Live Build", b: "On a free 45-minute call, you tell us what you are trying to solve and we build an example of the solution. It is yours to keep, whether or not you hire us." },
+    { t: "Prioritized Plan", b: "If you want to go further, we rank your automation opportunities by expected savings and effort, and you choose which to build first." },
     { t: "Agent Deployment", b: "For the workflows you approve, we build and deploy AI agents. They connect to the systems you already run, and your team stays in control." },
     { t: "Measure and Expand", b: "We track time saved, costs reduced, and errors avoided. Then we move on to the next workflows." },
   ];
@@ -237,13 +237,13 @@ const HowItWorks = () => {
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <div className="max-w-3xl mb-14">
           <h2 className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight">
-            From audit to automation in <span className="text-[#3A86FF]">90 days</span>.
+            From live build to automation in <span className="text-[#04754f]">90 days</span>.
           </h2>
         </div>
         <div className="grid md:grid-cols-4 gap-8">
           {steps.map((s,i)=>(
             <div key={s.t} className="border-t border-[#0D1B2A]/15 pt-6">
-              <span className="font-display text-sm font-bold text-[#3A86FF]">0{i+1}</span>
+              <span className="font-display text-sm font-bold text-[#04754f]">0{i+1}</span>
               <h3 className="font-display font-bold text-lg text-[#0D1B2A] mt-3 mb-2 leading-snug">{s.t}</h3>
               <p className="text-sm text-[#0D1B2A]/70 leading-relaxed">{s.b}</p>
             </div>
@@ -258,6 +258,22 @@ const HowItWorks = () => {
 const Industries = () => {
   const [active, setActive] = React.useState(INDUSTRIES[0].id);
   const ind = INDUSTRIES.find(x => x.id === active);
+  const onTabKeyDown = (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const last = INDUSTRIES.length - 1;
+    const at = INDUSTRIES.findIndex(x => x.id === active);
+    const next = {
+      ArrowLeft: at === 0 ? last : at - 1,
+      ArrowRight: at === last ? 0 : at + 1,
+      Home: 0,
+      End: last,
+    }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    const { id } = INDUSTRIES[next];
+    setActive(id);
+    document.getElementById(`industry-tab-${id}`)?.focus();
+  };
   return (
     <section id="industries" className="py-20 md:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-5 md:px-8">
@@ -270,23 +286,31 @@ const Industries = () => {
           </p>
         </div>
 
-        <div className="overflow-x-auto no-scrollbar -mx-5 px-5 mb-8">
-          <div className="flex gap-2 min-w-max" role="tablist">
-            {INDUSTRIES.map(i => {
-              const Ic = I[i.iconKey];
-              return (
-                <button key={i.id} role="tab" aria-selected={active===i.id} className="tab inline-flex items-center gap-2"
-                        data-active={active===i.id}
-                        onClick={()=>setActive(i.id)}>
-                  <Ic size={16}/>
-                  {i.name}
-                </button>
-              );
-            })}
-          </div>
+        <div className="md:hidden mb-8">
+          <label htmlFor="industry-select" className="block text-sm font-semibold text-[#0D1B2A] mb-2">Your industry</label>
+          <select id="industry-select" className="field" value={active} onChange={(e)=>setActive(e.target.value)}>
+            {INDUSTRIES.map(i => (<option key={i.id} value={i.id}>{i.name}</option>))}
+          </select>
+        </div>
+        <div className="hidden md:flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Industries" onKeyDown={onTabKeyDown}>
+          {INDUSTRIES.map(i => {
+            const Ic = I[i.iconKey];
+            return (
+              <button key={i.id} id={`industry-tab-${i.id}`} type="button" role="tab"
+                      aria-selected={active===i.id} aria-controls="industry-panel" tabIndex={active===i.id ? 0 : -1}
+                      className="tab inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#04754f]"
+                      data-active={active===i.id}
+                      onClick={()=>setActive(i.id)}>
+                <Ic size={16}/>
+                {i.name}
+              </button>
+            );
+          })}
         </div>
 
-        <IndustryPanel ind={ind}/>
+        <div id="industry-panel" role="tabpanel" aria-label={ind.name}>
+          <IndustryPanel ind={ind}/>
+        </div>
       </div>
     </section>
   );
@@ -297,9 +321,8 @@ const IndustryPanel = ({ ind }) => {
     <div key={ind.id}>
       <div className="relative overflow-hidden rounded-2xl p-7 md:p-10 mb-6 min-h-[220px] flex flex-col justify-end bg-[#0D1B2A] text-white">
         <IndustryScene sceneKey={INDUSTRY_SCENES[ind.id]}/>
-        <div className="absolute inset-0 bg-[#0D1B2A]/55" aria-hidden="true"/>
-        <div className="relative">
-          <h3 className="font-display text-3xl md:text-4xl font-bold leading-tight">{ind.name}</h3>
+        <div className="relative md:max-w-[50%]">
+          <h3 className="font-display text-3xl lg:text-4xl font-bold leading-tight text-balance">{ind.name.replace(/ ·/g, '\u00a0·')}</h3>
           <p className="text-white/75 mt-2 max-w-xl">{ind.hook}</p>
         </div>
       </div>
@@ -328,29 +351,56 @@ const IndustryPanel = ({ ind }) => {
         </div>
       </div>
 
-      <div>
-        <h4 className="font-display text-2xl font-bold text-[#0D1B2A] mb-6">Workflows we would automate first</h4>
-        <div className="grid md:grid-cols-2 gap-4">
-          {ind.workflows.map((w)=>(
-            <div key={w.title} className="wf p-5">
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 md:gap-3 mb-3">
-                <h5 className="font-display font-bold text-[#0D1B2A] leading-snug">{w.title}</h5>
-                <span className="text-sm font-semibold text-[#04754f] md:text-right md:shrink-0">{w.impact}</span>
+      <WorkflowList key={ind.id} workflows={ind.workflows}/>
+    </div>
+  );
+};
+
+// Collapsed view: 3 cards on mobile, 4 from md up so the two-column grid is full.
+const WORKFLOW_PREVIEW_COUNT = 3;
+
+const WorkflowList = ({ workflows }) => {
+  const [expanded, setExpanded] = React.useState(false);
+  const toggleRef = React.useRef(null);
+  const wasExpanded = React.useRef(false);
+
+  // Collapsing removes the cards above the button, so keep the button on screen.
+  React.useLayoutEffect(() => {
+    if (wasExpanded.current && !expanded) toggleRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    wasExpanded.current = expanded;
+  }, [expanded]);
+
+  const visible = expanded ? workflows : workflows.slice(0, WORKFLOW_PREVIEW_COUNT + 1);
+  return (
+    <div>
+      <h4 className="font-display text-2xl font-bold text-[#0D1B2A] mb-6">Workflows we would automate first</h4>
+      <div id="industry-workflows" className="grid md:grid-cols-2 gap-4">
+        {visible.map((w, i)=>(
+          <div key={w.title} className={`wf p-5 ${!expanded && i >= WORKFLOW_PREVIEW_COUNT ? 'hidden md:block' : ''}`}>
+            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 md:gap-3 mb-3">
+              <h5 className="font-display font-bold text-[#0D1B2A] leading-snug">{w.title}</h5>
+              <span className="text-sm font-semibold text-[#04754f] md:text-right">{w.impact}</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="rounded-lg border border-[#0D1B2A]/10 bg-[#F8F9FA] p-3">
+                <div className="text-xs font-semibold text-[#0D1B2A]/60 mb-1">Today, manually</div>
+                <p className="text-xs text-[#0D1B2A]/75 leading-relaxed">{w.manual}</p>
               </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-lg border border-[#0D1B2A]/10 bg-[#F8F9FA] p-3">
-                  <div className="text-xs font-semibold text-[#0D1B2A]/60 mb-1">Today, manually</div>
-                  <p className="text-xs text-[#0D1B2A]/75 leading-relaxed">{w.manual}</p>
-                </div>
-                <div className="rounded-lg border border-[#3A86FF]/20 bg-[#3A86FF]/5 p-3">
-                  <div className="text-xs font-semibold text-[#0a3a8a] mb-1">With Brik agents</div>
-                  <p className="text-xs text-[#0D1B2A]/85 leading-relaxed">{w.agent}</p>
-                </div>
+              <div className="rounded-lg border border-[#06D6A0]/30 bg-[#06D6A0]/10 p-3">
+                <div className="text-xs font-semibold text-[#04754f] mb-1">With Brik agents</div>
+                <p className="text-xs text-[#0D1B2A]/85 leading-relaxed">{w.agent}</p>
               </div>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
+      {workflows.length > WORKFLOW_PREVIEW_COUNT && (
+        <button ref={toggleRef} type="button" aria-expanded={expanded} aria-controls="industry-workflows"
+                onClick={()=>setExpanded(x=>!x)}
+                className="mt-6 w-full md:w-auto rounded-xl border border-[#0D1B2A]/20 px-5 py-3 text-sm font-semibold text-[#0D1B2A] transition hover:bg-[#0D1B2A]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#04754f]">
+          {expanded ? 'Show fewer' : `Show all ${workflows.length} workflows`}
+        </button>
+      )}
     </div>
   );
 };
@@ -398,7 +448,7 @@ const About = () => {
 const REGULATED_PRACTICES = [
   ["Map the workflow.", "We map how work moves through your business, the software your team uses, and the handoffs that slow things down."],
   ["Clarify review points.", "We work with your team to identify which steps need human review or approval before automating a workflow."],
-  ["Prioritize practical opportunities.", "The Automation Opportunity Map ranks candidate workflows by feasibility and effort so your team can decide what to pursue."],
+  ["Prioritize practical opportunities.", "We rank candidate workflows by feasibility and effort so your team can decide what to pursue."],
 ];
 
 const Compliance = () => (
@@ -407,13 +457,13 @@ const Compliance = () => (
       <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
         <div className="md:col-span-5">
           <h2 id="compliance-title" className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight mb-4">Built for regulated work.</h2>
-          <p className="text-[#0D1B2A]/75 text-lg leading-relaxed">For regulated workflows, the audit maps the systems, handoffs and approval points. Your team can use that map to assess where automation may fit.</p>
+          <p className="text-[#0D1B2A]/75 text-lg leading-relaxed">For regulated workflows, we map the systems, handoffs and approval points before we automate. Your team can use that map to assess where automation may fit.</p>
         </div>
         <div className="md:col-span-7">
           <ul className="space-y-6 border-t border-[#0D1B2A]/15 pt-6">
             {REGULATED_PRACTICES.map(([title, body]) => (
               <li key={title} className="flex items-start gap-3">
-                <I.Check size={18} className="tick mt-1 shrink-0"/>
+                <I.Check size={18} className="text-[#04754f] mt-1 shrink-0"/>
                 <div>
                   <div className="font-display font-semibold text-[#0D1B2A]">{title}</div>
                   <p className="text-[#0D1B2A]/70 text-sm leading-relaxed mt-1">{body}</p>
@@ -430,16 +480,16 @@ const Compliance = () => (
 // ---------- Frequently Asked Questions ----------
 const FAQ_ITEMS = [
   {
-    question: "What does the automation audit include?",
-    answer: "Over two weeks, we map how work moves through your business, the software your team uses, and the handoffs or repeat tasks that slow things down. You receive an Automation Opportunity Map with priorities, feasibility, and effort—and you keep the report whether or not you hire us to build anything.",
+    question: "What happens in the free live build?",
+    answer: "It is a free 45-minute intake call. You tell us what you are trying to solve, and we build something that shows how we would solve it: a custom AI skill, a new app experience, a redesigned process, or suggestions for where AI agents could save your team time. It is yours to keep, whether or not you hire us.",
   },
   {
     question: "Do we need to replace our current software?",
-    answer: "No. We design agents to work with the software your team already uses wherever the system supports a safe, reliable integration. We confirm access and technical fit during the audit.",
+    answer: "No. We design agents to work with the software your team already uses wherever the system supports a safe, reliable integration. We confirm access and technical fit before we build anything that connects to your systems.",
   },
   {
     question: "What kinds of work are a good fit for an AI agent?",
-    answer: "High-volume, repetitive workflows with clear inputs and rules are usually a good place to start: document intake, updating records, preparing reports, routing requests, and coordinating handoffs. The audit helps identify which opportunities are practical for your team.",
+    answer: "High-volume, repetitive workflows with clear inputs and rules are usually a good place to start: document intake, updating records, preparing reports, routing requests, and coordinating handoffs. The free live build is a quick way to test an idea.",
   },
   {
     question: "Will an agent make decisions without our team?",
@@ -447,7 +497,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "How long does it take to put an agent into production?",
-    answer: "The audit takes two weeks. From there, we prioritize a practical roadmap; our process is designed to move from audit to automation over roughly 90 days. Timing depends on the workflow, integrations, and review requirements.",
+    answer: "The live build takes 45 minutes and gives you an example to react to. From there, we prioritize a practical roadmap; our process is designed to reach working automation in roughly 90 days. Timing depends on the workflow, integrations, and review requirements.",
   },
   {
     question: "How do you measure the results?",
@@ -482,20 +532,20 @@ const Faqs = ({ onNav }) => (
         <div className="lg:col-span-4 flex flex-col items-start gap-6">
           <h2 id="faq-title" className="font-display text-3xl md:text-4xl font-bold leading-tight text-[#0D1B2A]">Frequently asked questions</h2>
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={() => onNav('how')} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#0D1B2A] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#142436] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A86FF] focus-visible:ring-offset-2">
+            <button type="button" onClick={() => onNav('how')} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#0D1B2A] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#142436] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#04754f] focus-visible:ring-offset-2">
               How it works <I.ArrowRight size={16}/>
             </button>
-            <button type="button" onClick={() => onNav('audit')} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#0D1B2A]/15 px-4 py-2 text-sm font-medium text-[#0D1B2A] transition-colors hover:bg-[#0D1B2A]/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A86FF] focus-visible:ring-offset-2">
-              Get your audit <I.ArrowRight size={16}/>
+            <button type="button" onClick={() => onNav('audit')} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#0D1B2A]/15 px-4 py-2 text-sm font-medium text-[#0D1B2A] transition-colors hover:bg-[#0D1B2A]/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#04754f] focus-visible:ring-offset-2">
+              Free live build in 45 mins <I.ArrowRight size={16}/>
             </button>
           </div>
         </div>
         <div className="lg:col-span-8 border-t border-[#0D1B2A]/15">
           {FAQ_ITEMS.map((item) => (
             <details key={item.question} className="faq-item border-b border-[#0D1B2A]/15">
-              <summary className="faq-summary flex min-h-14 cursor-pointer items-center justify-between gap-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3A86FF]">
+              <summary className="faq-summary flex min-h-14 cursor-pointer items-center justify-between gap-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#04754f]">
                 <span className="font-sans text-base md:text-lg font-medium text-[#0D1B2A] text-pretty">{item.question}</span>
-                <I.ArrowDown size={18} className="faq-chevron shrink-0 text-[#3A86FF]"/>
+                <I.ArrowDown size={18} className="faq-chevron shrink-0 text-[#04754f]"/>
               </summary>
               <div className="pb-5 pr-8 md:pr-12">
                 <p className="max-w-2xl text-sm md:text-base leading-relaxed text-[#0D1B2A]/70">{item.answer}</p>
@@ -558,7 +608,7 @@ const AuditForm = () => {
       if (!r.ok) throw new Error((await r.json().catch(()=>({}))).error || 'Failed to send');
       setSubmitted(true);
     } catch (err) {
-      setSendError(err.message || 'Something went wrong. Please try again or email contact@getlegaci.com directly.');
+      setSendError(err.message || 'Something went wrong. Please try again or email vinay@getlegaci.com directly.');
     } finally {
       setSubmitting(false);
     }
@@ -572,8 +622,8 @@ const AuditForm = () => {
             <I.Check size={32}/>
           </div>
           <h2 className="font-display text-3xl md:text-5xl font-bold mb-4 leading-tight">Got it, {form.name.split(' ')[0] || 'there'}.</h2>
-          <p className="text-lg text-[#0D1B2A]/85 leading-relaxed mb-2">Your audit request is in. We&apos;ll reach out to <span className="font-semibold">{form.email}</span> within 24 hours to schedule a short intro call.</p>
-          <p className="text-[#0D1B2A]/75">The audit takes two weeks. Talk soon.</p>
+          <p className="text-lg text-[#0D1B2A]/85 leading-relaxed mb-2">Your live build request is in. We&apos;ll reach out to <span className="font-semibold">{form.email}</span> within 24 hours to schedule your 45-minute call.</p>
+          <p className="text-[#0D1B2A]/75">Come with a problem you want solved. What we build is yours to keep.</p>
           <button onClick={()=>{setSubmitted(false); setForm({name:'',email:'',phone:'',company:'',industry:'',employees:'',task:'',referral:''});}} className="mt-8 text-sm font-semibold underline underline-offset-4">Submit another request</button>
         </div>
       </section>
@@ -586,20 +636,19 @@ const AuditForm = () => {
         <div className="grid md:grid-cols-12 gap-8">
           <div className="md:col-span-5">
             <h2 className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight mb-5">
-              Get your <span className="text-[#3A86FF]">automation audit</span>
+              Free live build <span className="text-[#04754f]">in&nbsp;45&nbsp;mins</span>
             </h2>
             <p className="text-[#0D1B2A]/75 leading-relaxed mb-6">
-              Over two weeks, we map how work moves through your business and deliver an Automation Opportunity Map. It shows where AI can save you time and money, with an honest read on feasibility and effort. You keep the report either way.
+              Join a free 45-minute call and tell us what you&apos;re trying to solve. We&apos;ll build an example of the solution, and it&apos;s yours to keep. Depending on the problem, that could be:
             </p>
             <ul className="space-y-3 text-sm text-[#0D1B2A]/80">
               {[
-                "Detailed map of your highest-leverage workflows",
-                "ROI estimate for each automation opportunity",
-                "Honest assessment of feasibility and effort",
-                "Regulated readiness check: where the EU AI Act, GDPR and NIS2 apply to the workflows we map",
-                "You keep the report, even if you don't hire us",
+                "A custom AI skill for a task your team repeats",
+                "A new app experience",
+                "A redesigned process",
+                "Suggestions for where AI agents can save your team time",
               ].map((t)=>(
-                <li key={t} className="flex items-start gap-2"><I.Check size={16} className="tick mt-0.5 shrink-0"/> {t}</li>
+                <li key={t} className="flex items-start gap-2"><I.Check size={16} className="text-[#04754f] mt-0.5 shrink-0"/> {t}</li>
               ))}
             </ul>
           </div>
@@ -643,7 +692,7 @@ const AuditForm = () => {
                   {errors.employees && <p className="text-xs text-[#E5484D] mt-1">{errors.employees}</p>}
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor="audit-task" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">What&apos;s the most repetitive task your team does every day?</label>
+                  <label htmlFor="audit-task" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">What are you trying to solve?</label>
                   <textarea id="audit-task" className="field min-h-[110px] resize-y" value={form.task} onChange={e=>set('task', e.target.value)} placeholder="e.g., Our team spends 3 hours a day manually entering shipping data into our ERP..."/>
                 </div>
                 <div className="sm:col-span-2">
@@ -656,10 +705,10 @@ const AuditForm = () => {
               </div>
 
               <button type="submit" disabled={submitting} className="btn-green mt-6 w-full px-6 py-4 rounded-xl text-base inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
-                {submitting ? 'Sending…' : (<>Request your audit <I.ArrowRight size={18}/></>)}
+                {submitting ? 'Sending…' : (<>Request your live build <I.ArrowRight size={18}/></>)}
               </button>
               {sendError && <p className="text-sm text-[#E5484D] mt-3 text-center">{sendError}</p>}
-              <p className="text-xs text-[#0D1B2A]/60 mt-3 text-center">We&apos;ll reach out within 24 hours to schedule a short intro call. The audit itself takes two weeks. We use your details only to respond to this request. <a href="/privacy.html" className="underline">Privacy policy</a></p>
+              <p className="text-xs text-[#0D1B2A]/60 mt-3 text-center">We&apos;ll reach out within 24 hours to schedule your 45-minute call. We use your details only to respond to this request. <a href="/privacy.html" className="underline">Privacy policy</a></p>
             </form>
           </div>
         </div>
@@ -669,113 +718,40 @@ const AuditForm = () => {
 };
 
 // ---------- Contact ----------
-const Contact = () => {
-  const [form, setForm] = React.useState({name:'', email:'', message:''});
-  const [errors, setErrors] = React.useState({});
-  const [sent, setSent] = React.useState(false);
-  const set = (k,v) => setForm(f => ({...f, [k]:v}));
-  const [submitting, setSubmitting] = React.useState(false);
-  const [sendError, setSendError] = React.useState('');
-  const submit = async (ev) => {
-    ev.preventDefault();
-    const e = {};
-    if (!form.name.trim()) e.name = 'Required';
-    if (!form.email.trim()) e.email = 'Required';
-    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email)) e.email = 'Enter a valid email';
-    if (!form.message.trim()) e.message = 'Required';
-    setErrors(e);
-    if (Object.keys(e).length !== 0) return;
-    setSubmitting(true); setSendError('');
-    try {
-      const r = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ formType: 'contact', ...form }),
-      });
-      if (!r.ok) throw new Error((await r.json().catch(()=>({}))).error || 'Failed to send');
-      setSent(true);
-    } catch (err) {
-      setSendError(err.message || 'Something went wrong. Please try again or email contact@getlegaci.com directly.');
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  return (
-    <section id="contact" className="py-20 md:py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-5 md:px-8">
-        <div className="grid md:grid-cols-2 gap-10">
-          <div>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight mb-5">Let&apos;s talk.</h2>
-            <p className="text-[#0D1B2A]/75 leading-relaxed max-w-md mb-8">
-              Ready for the audit, or not sure whether AI fits your operation yet? Send us a note, and an engineer will reply.
-            </p>
-
-            {sent ? (
-              <div className="card p-6 ph-no-capture" data-clarity-mask="True">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-[#04754f]"><I.Check/></span>
-                  <h4 className="font-display font-bold text-lg text-[#0D1B2A]">Message received.</h4>
-                </div>
-                <p className="text-sm text-[#0D1B2A]/70">We&apos;ll reply to {form.email} shortly.</p>
-              </div>
-            ) : (
-              <form onSubmit={submit} className="card p-6 space-y-4 ph-no-capture" data-clarity-mask="True" noValidate>
-                <div>
-                  <label htmlFor="contact-name" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">Name</label>
-                  <input id="contact-name" className={`field ${errors.name?'field-error':''}`} value={form.name} onChange={e=>set('name',e.target.value)}/>
-                  {errors.name && <p className="text-xs text-[#E5484D] mt-1">{errors.name}</p>}
-                </div>
-                <div>
-                  <label htmlFor="contact-email" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">Email</label>
-                  <input id="contact-email" type="email" className={`field ${errors.email?'field-error':''}`} value={form.email} onChange={e=>set('email',e.target.value)}/>
-                  {errors.email && <p className="text-xs text-[#E5484D] mt-1">{errors.email}</p>}
-                </div>
-                <div>
-                  <label htmlFor="contact-message" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">Message</label>
-                  <textarea id="contact-message" className={`field min-h-[120px] ${errors.message?'field-error':''}`} value={form.message} onChange={e=>set('message',e.target.value)}/>
-                  {errors.message && <p className="text-xs text-[#E5484D] mt-1">{errors.message}</p>}
-                </div>
-                <button type="submit" disabled={submitting} className="btn-green w-full px-5 py-3 rounded-xl inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">{submitting ? 'Sending…' : (<>Send message <I.ArrowRight size={16}/></>)}</button>
-                {sendError && <p className="text-sm text-[#E5484D]">{sendError}</p>}
-                <p className="text-xs text-[#0D1B2A]/60">We use your details only to respond to your message. <a href="/privacy.html" className="underline">Privacy policy</a></p>
-              </form>
-            )}
-          </div>
-
-          <div>
-            <div className="rounded-2xl p-7 md:p-9 text-white bg-[#0D1B2A] self-start">
-              <ul className="space-y-6">
-                <li className="flex items-start gap-4">
-                  <span className="mt-1 text-[#06D6A0]"><I.Mail/></span>
-                  <div>
-                    <div className="text-white/55 text-sm">Email</div>
-                    <a className="font-display text-xl font-semibold hover:text-[#06D6A0] transition" href="mailto:vinay@getlegaci.com">vinay@getlegaci.com</a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="mt-1 text-[#06D6A0]"><I.Phone/></span>
-                  <div>
-                    <div className="text-white/55 text-sm">Phone</div>
-                    <a className="font-display text-xl font-semibold hover:text-[#06D6A0] transition" href="tel:+14258024744">+1 (425) 802-4744</a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="mt-1 text-[#06D6A0]"><I.Pin/></span>
-                  <div>
-                    <div className="text-white/55 text-sm">Location</div>
-                    <div className="font-display text-xl font-semibold">Seattle, Washington</div>
-                    <div className="text-white/65 text-sm mt-1">Working with clients in the US, UK, and Europe.</div>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+const Contact = () => (
+  <section id="contact" className="py-12 md:py-16 bg-white">
+    <div className="max-w-7xl mx-auto px-5 md:px-8 grid gap-8 lg:grid-cols-12 lg:items-center">
+      <div className="lg:col-span-5">
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-[#0D1B2A] leading-tight mb-2">Prefer to talk first?</h2>
+        <p className="text-[#0D1B2A]/75 leading-relaxed max-w-md">Email or call, and an engineer will reply.</p>
       </div>
-    </section>
-  );
-};
+      <ul className="lg:col-span-7 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-[auto_auto_auto] lg:justify-between text-[#0D1B2A]">
+        <li className="flex items-start gap-3">
+          <span className="mt-0.5 text-[#04754f]"><I.Mail size={20}/></span>
+          <div>
+            <div className="text-[#0D1B2A]/60 text-sm">Email</div>
+            <a className="font-semibold hover:text-[#04754f] transition" href="mailto:vinay@getlegaci.com">vinay@getlegaci.com</a>
+          </div>
+        </li>
+        <li className="flex items-start gap-3">
+          <span className="mt-0.5 text-[#04754f]"><I.Phone size={20}/></span>
+          <div>
+            <div className="text-[#0D1B2A]/60 text-sm">Phone</div>
+            <a className="font-semibold hover:text-[#04754f] transition" href="tel:+14258024744">+1 (425) 802-4744</a>
+          </div>
+        </li>
+        <li className="flex items-start gap-3">
+          <span className="mt-0.5 text-[#04754f]"><I.Pin size={20}/></span>
+          <div>
+            <div className="text-[#0D1B2A]/60 text-sm">Location</div>
+            <div className="font-semibold">Seattle, Washington</div>
+            <div className="text-[#0D1B2A]/70 text-sm mt-0.5 max-w-[14rem]">Working with clients in the US, UK, and Europe.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+);
 
 // ---------- Footer ----------
 const Footer = ({ onNav }) => {
@@ -784,7 +760,7 @@ const Footer = ({ onNav }) => {
     { id: 'industries', label: 'Industries' },
     { id: 'how', label: 'How It Works' },
     { id: 'compliance', label: 'Compliance' },
-    { id: 'audit', label: 'Audit' },
+    { id: 'audit', label: 'Live Build' },
     { id: 'contact', label: 'Contact' },
   ];
   return (
@@ -797,12 +773,15 @@ const Footer = ({ onNav }) => {
               <a key={l.id} href={`#${l.id}`} onClick={(e)=>{e.preventDefault(); onNav(l.id);}} className="text-sm text-white/70 hover:text-white transition">{l.label}</a>
             ))}
           </nav>
-          <button onClick={()=>onNav('audit')} className="btn-green px-5 py-3 rounded-xl text-sm inline-flex items-center gap-2 self-start md:self-auto">
-            Get your automation audit <I.ArrowRight size={16}/>
+          <button onClick={()=>onNav('audit')} className="whitespace-nowrap btn-green px-5 py-3 rounded-xl text-sm inline-flex items-center gap-2 self-start md:self-auto">
+            Free live build in 45 mins <I.ArrowRight size={16}/>
           </button>
         </div>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-6 text-sm text-white/55">
-          <div>© 2026 Legaci Labs, Inc Everett, WA</div>
+          <div className="space-y-1">
+            <div>© 2026 Legaci Labs, Inc. · Everett, WA</div>
+            <div>Brik is a product of Legaci Labs, Inc.</div>
+          </div>
           <div className="flex gap-5">
             <a href="/privacy.html" className="hover:text-white">Privacy Policy</a>
             <a href="/terms.html" className="hover:text-white">Terms of Service</a>

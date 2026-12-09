@@ -6,19 +6,19 @@ Brik is operated by Legaci Labs, Inc., based in Everett, Washington. It helps te
 
 ## Site
 
-- [Home](https://brik.ai/): Brik overview and automation audit.
+- [Home](https://brik.ai/): Brik overview and free 45-minute live build.
 - [Process and team design](https://brik.ai/#process-design): Workflow mapping, team responsibilities, and agent boundaries.
-- [How it works](https://brik.ai/#how): Workflow audit, opportunity map, agent deployment, and measurement.
+- [How it works](https://brik.ai/#how): Live build, prioritized plan, agent deployment, and measurement.
 - [Industries](https://brik.ai/#industries): IT service providers, medical, real estate, professional services, logistics, cold chain and regulated distribution, home services, manufacturing, and aerospace.
 - [Built for regulated work](https://brik.ai/#compliance): Workflow mapping, system handoffs, and human review points to help teams assess where automation may fit.
 - Cold chain and regulated distribution: Temperature, batch, expiry and delivery records, traceability requests, deviations, receiving checks, and QA review.
 - IT service providers: Remote ticket triage and approved computer/browser workflows for repeatable low-risk fixes; technicians retain control of access changes and escalations.
 - [About](https://brik.ai/#about): Company and service information.
-- [Frequently asked questions](https://brik.ai/#faq): Answers about audits and automation.
-- [Request an audit](https://brik.ai/#audit): Start an automation audit.
+- [Frequently asked questions](https://brik.ai/#faq): Answers about the live build and automation.
+- [Request a free live build](https://brik.ai/#audit): A free 45-minute call where Brik builds an example solution the client keeps.
 - [Contact](https://brik.ai/#contact): Contact Brik.
 - [Privacy policy](https://brik.ai/privacy): Privacy information.
-- [Terms of service](https://brik.ai/terms): Terms for using the site and audit.
+- [Terms of service](https://brik.ai/terms): Terms for using the site and live build.
 
 ## Guidance
 
