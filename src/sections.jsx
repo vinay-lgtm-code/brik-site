@@ -26,7 +26,7 @@ const Header = ({ activeSection, onNav }) => {
     { id: 'industries', label: 'Industries' },
     { id: 'how', label: 'How It Works' },
     { id: 'compliance', label: 'Compliance' },
-    { id: 'audit', label: 'Audit' },
+    { id: 'audit', label: 'Live Build' },
     { id: 'contact', label: 'Contact' },
   ];
 
@@ -92,7 +92,7 @@ const HERO_VARIANTS = {
   unlock: {
     h1a: "Recover the hours your business",
     h1b: "is already paying for.",
-    sub: "Every office, firm, shop, and crew loses hours to spreadsheets, PDFs, and inboxes. Brik finds those hours, gives them back to your team, and keeps the software you already use. An audit maps exactly where your time goes.",
+    sub: "Every office, firm, shop, and crew loses hours to spreadsheets, PDFs, and inboxes. Brik finds those hours, gives them back to your team, and keeps the software you already use. It starts with a free 45-minute live build.",
     primary: "Free live build in 45 mins",
     secondary: "See workflows for your industry",
   },
@@ -216,7 +216,7 @@ const ProcessRedesign = ({ onNav }) => {
         <div className="mt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5 border-t border-white/15 pt-6">
           <p className="max-w-2xl text-sm leading-relaxed text-white/65">Start by understanding the process. Then decide together what should change—and what should be automated.</p>
           <button type="button" onClick={() => onNav('audit')} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#06D6A0] px-5 py-3 text-sm font-semibold text-[#062b22] transition-colors hover:bg-[#0bdfa9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D1B2A]">
-            Start with an audit <I.ArrowRight size={16}/>
+            Free live build in 45 mins <I.ArrowRight size={16}/>
           </button>
         </div>
       </div>
@@ -227,8 +227,8 @@ const ProcessRedesign = ({ onNav }) => {
 // ---------- How It Works ----------
 const HowItWorks = () => {
   const steps = [
-    { t: "Workflow Audit", b: "Over two weeks we map your operations: the software you use, where data moves between systems, and the work your team repeats every day. You keep the report whether or not you hire us." },
-    { t: "Opportunity Map", b: "A written report ranks your highest-value automation opportunities by expected savings and effort, so you can see where the money is going." },
+    { t: "Live Build", b: "On a free 45-minute call, you tell us what you are trying to solve and we build an example of the solution. It is yours to keep, whether or not you hire us." },
+    { t: "Prioritized Plan", b: "If you want to go further, we rank your automation opportunities by expected savings and effort, and you choose which to build first." },
     { t: "Agent Deployment", b: "For the workflows you approve, we build and deploy AI agents. They connect to the systems you already run, and your team stays in control." },
     { t: "Measure and Expand", b: "We track time saved, costs reduced, and errors avoided. Then we move on to the next workflows." },
   ];
@@ -237,7 +237,7 @@ const HowItWorks = () => {
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <div className="max-w-3xl mb-14">
           <h2 className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight">
-            From audit to automation in <span className="text-[#04754f]">90 days</span>.
+            From live build to automation in <span className="text-[#04754f]">90 days</span>.
           </h2>
         </div>
         <div className="grid md:grid-cols-4 gap-8">
@@ -448,7 +448,7 @@ const About = () => {
 const REGULATED_PRACTICES = [
   ["Map the workflow.", "We map how work moves through your business, the software your team uses, and the handoffs that slow things down."],
   ["Clarify review points.", "We work with your team to identify which steps need human review or approval before automating a workflow."],
-  ["Prioritize practical opportunities.", "The Automation Opportunity Map ranks candidate workflows by feasibility and effort so your team can decide what to pursue."],
+  ["Prioritize practical opportunities.", "We rank candidate workflows by feasibility and effort so your team can decide what to pursue."],
 ];
 
 const Compliance = () => (
@@ -457,7 +457,7 @@ const Compliance = () => (
       <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
         <div className="md:col-span-5">
           <h2 id="compliance-title" className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight mb-4">Built for regulated work.</h2>
-          <p className="text-[#0D1B2A]/75 text-lg leading-relaxed">For regulated workflows, the audit maps the systems, handoffs and approval points. Your team can use that map to assess where automation may fit.</p>
+          <p className="text-[#0D1B2A]/75 text-lg leading-relaxed">For regulated workflows, we map the systems, handoffs and approval points before we automate. Your team can use that map to assess where automation may fit.</p>
         </div>
         <div className="md:col-span-7">
           <ul className="space-y-6 border-t border-[#0D1B2A]/15 pt-6">
@@ -480,16 +480,16 @@ const Compliance = () => (
 // ---------- Frequently Asked Questions ----------
 const FAQ_ITEMS = [
   {
-    question: "What does the automation audit include?",
-    answer: "Over two weeks, we map how work moves through your business, the software your team uses, and the handoffs or repeat tasks that slow things down. You receive an Automation Opportunity Map with priorities, feasibility, and effort—and you keep the report whether or not you hire us to build anything.",
+    question: "What happens in the free live build?",
+    answer: "It is a free 45-minute intake call. You tell us what you are trying to solve, and we build something that shows how we would solve it: a custom AI skill, a new app experience, a redesigned process, or suggestions for where AI agents could save your team time. It is yours to keep, whether or not you hire us.",
   },
   {
     question: "Do we need to replace our current software?",
-    answer: "No. We design agents to work with the software your team already uses wherever the system supports a safe, reliable integration. We confirm access and technical fit during the audit.",
+    answer: "No. We design agents to work with the software your team already uses wherever the system supports a safe, reliable integration. We confirm access and technical fit before we build anything that connects to your systems.",
   },
   {
     question: "What kinds of work are a good fit for an AI agent?",
-    answer: "High-volume, repetitive workflows with clear inputs and rules are usually a good place to start: document intake, updating records, preparing reports, routing requests, and coordinating handoffs. The audit helps identify which opportunities are practical for your team.",
+    answer: "High-volume, repetitive workflows with clear inputs and rules are usually a good place to start: document intake, updating records, preparing reports, routing requests, and coordinating handoffs. The free live build is a quick way to test an idea.",
   },
   {
     question: "Will an agent make decisions without our team?",
@@ -497,7 +497,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "How long does it take to put an agent into production?",
-    answer: "The audit takes two weeks. From there, we prioritize a practical roadmap; our process is designed to move from audit to automation over roughly 90 days. Timing depends on the workflow, integrations, and review requirements.",
+    answer: "The live build takes 45 minutes and gives you an example to react to. From there, we prioritize a practical roadmap; our process is designed to reach working automation in roughly 90 days. Timing depends on the workflow, integrations, and review requirements.",
   },
   {
     question: "How do you measure the results?",
@@ -622,8 +622,8 @@ const AuditForm = () => {
             <I.Check size={32}/>
           </div>
           <h2 className="font-display text-3xl md:text-5xl font-bold mb-4 leading-tight">Got it, {form.name.split(' ')[0] || 'there'}.</h2>
-          <p className="text-lg text-[#0D1B2A]/85 leading-relaxed mb-2">Your audit request is in. We&apos;ll reach out to <span className="font-semibold">{form.email}</span> within 24 hours to schedule a short intro call.</p>
-          <p className="text-[#0D1B2A]/75">The audit takes two weeks. Talk soon.</p>
+          <p className="text-lg text-[#0D1B2A]/85 leading-relaxed mb-2">Your live build request is in. We&apos;ll reach out to <span className="font-semibold">{form.email}</span> within 24 hours to schedule your 45-minute call.</p>
+          <p className="text-[#0D1B2A]/75">Come with a problem you want solved. What we build is yours to keep.</p>
           <button onClick={()=>{setSubmitted(false); setForm({name:'',email:'',phone:'',company:'',industry:'',employees:'',task:'',referral:''});}} className="mt-8 text-sm font-semibold underline underline-offset-4">Submit another request</button>
         </div>
       </section>
@@ -639,15 +639,14 @@ const AuditForm = () => {
               Free live build <span className="text-[#04754f]">in&nbsp;45&nbsp;mins</span>
             </h2>
             <p className="text-[#0D1B2A]/75 leading-relaxed mb-6">
-              Over two weeks, we map how work moves through your business and deliver an Automation Opportunity Map. It shows where AI can save you time and money, with an honest read on feasibility and effort. You keep the report either way.
+              Join a free 45-minute call and tell us what you&apos;re trying to solve. We&apos;ll build an example of the solution, and it&apos;s yours to keep. Depending on the problem, that could be:
             </p>
             <ul className="space-y-3 text-sm text-[#0D1B2A]/80">
               {[
-                "Detailed map of your highest-leverage workflows",
-                "ROI estimate for each automation opportunity",
-                "Honest assessment of feasibility and effort",
-                "Regulated readiness check: where the EU AI Act, GDPR and NIS2 apply to the workflows we map",
-                "You keep the report, even if you don't hire us",
+                "A custom AI skill for a task your team repeats",
+                "A new app experience",
+                "A redesigned process",
+                "Suggestions for where AI agents can save your team time",
               ].map((t)=>(
                 <li key={t} className="flex items-start gap-2"><I.Check size={16} className="text-[#04754f] mt-0.5 shrink-0"/> {t}</li>
               ))}
@@ -693,7 +692,7 @@ const AuditForm = () => {
                   {errors.employees && <p className="text-xs text-[#E5484D] mt-1">{errors.employees}</p>}
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor="audit-task" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">What&apos;s the most repetitive task your team does every day?</label>
+                  <label htmlFor="audit-task" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">What are you trying to solve?</label>
                   <textarea id="audit-task" className="field min-h-[110px] resize-y" value={form.task} onChange={e=>set('task', e.target.value)} placeholder="e.g., Our team spends 3 hours a day manually entering shipping data into our ERP..."/>
                 </div>
                 <div className="sm:col-span-2">
@@ -706,10 +705,10 @@ const AuditForm = () => {
               </div>
 
               <button type="submit" disabled={submitting} className="btn-green mt-6 w-full px-6 py-4 rounded-xl text-base inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
-                {submitting ? 'Sending…' : (<>Request your audit <I.ArrowRight size={18}/></>)}
+                {submitting ? 'Sending…' : (<>Request your live build <I.ArrowRight size={18}/></>)}
               </button>
               {sendError && <p className="text-sm text-[#E5484D] mt-3 text-center">{sendError}</p>}
-              <p className="text-xs text-[#0D1B2A]/60 mt-3 text-center">We&apos;ll reach out within 24 hours to schedule a short intro call. The audit itself takes two weeks. We use your details only to respond to this request. <a href="/privacy.html" className="underline">Privacy policy</a></p>
+              <p className="text-xs text-[#0D1B2A]/60 mt-3 text-center">We&apos;ll reach out within 24 hours to schedule your 45-minute call. We use your details only to respond to this request. <a href="/privacy.html" className="underline">Privacy policy</a></p>
             </form>
           </div>
         </div>
@@ -761,7 +760,7 @@ const Footer = ({ onNav }) => {
     { id: 'industries', label: 'Industries' },
     { id: 'how', label: 'How It Works' },
     { id: 'compliance', label: 'Compliance' },
-    { id: 'audit', label: 'Audit' },
+    { id: 'audit', label: 'Live Build' },
     { id: 'contact', label: 'Contact' },
   ];
   return (
