@@ -230,7 +230,7 @@
     banner.innerHTML = `
       <div style="max-width: 80rem; margin: 0 auto; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;">
         <p style="margin: 0; font: 400 14px/1.5 Inter, system-ui, sans-serif; color: rgba(255,255,255,0.85); flex: 1 1 320px;">
-          We use analytics and session replay to improve this site. They only run if you accept.
+          We use cookies and analytics to improve this site. They only run if you accept.
           <a href="/privacy.html#cookies" style="color: #fff; text-decoration: underline; text-underline-offset: 3px;">Privacy policy</a>
         </p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
