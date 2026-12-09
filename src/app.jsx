@@ -16,19 +16,27 @@ const App = () => {
 
   // Track active section as user scrolls
   React.useEffect(() => {
-    const ids = ['home','industries','how','compliance','audit','contact'];
+    const navIds = ['home','how','industries','compliance','audit','contact'];
     const onScroll = () => {
-      const y = window.scrollY + 120;
-      let cur = 'home';
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= y) cur = id;
+      const doc = document.documentElement;
+      // The last section may be too short to reach the header line
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
+        setActive('contact');
+        return;
       }
-      setActive(cur);
+      let cur = null;
+      for (const el of document.querySelectorAll('main > section')) {
+        if (el.getBoundingClientRect().top <= 120) cur = el.id;
+      }
+      setActive(navIds.includes(cur) ? cur : null);
     };
     window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll);
     onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   return (
