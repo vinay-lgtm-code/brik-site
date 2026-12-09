@@ -75,9 +75,9 @@ const Header = ({ activeSection, onNav }) => {
 // ---------- Hero ----------
 const HERO_VARIANTS = {
   empower: {
-    h1a: "Get your team's week back",
+    h1a: "Get your team's week\u00a0back",
     h1b: "from admin work that never ends.",
-    sub: "Brik redesigns your business processes and builds the AI agents that run them. The result is shorter cycle times, fewer handoffs, and teams freed from repeat work",
+    sub: "Brik redesigns your business processes and builds the AI agents that run them. The result is shorter cycle times, fewer handoffs, and teams freed from repeat work.",
     primary: "Get your automation audit",
     secondary: "See workflows for your industry",
   },
@@ -100,16 +100,14 @@ const HERO_VARIANTS = {
 const Hero = ({ onNav, variantKey = "empower" }) => {
   const v = HERO_VARIANTS[variantKey] || HERO_VARIANTS.empower;
   return (
-    <section id="home" className="relative min-h-[100vh] md:min-h-[92vh] flex items-center text-white overflow-hidden">
-      <HeroScenes/>
-      <div className="absolute inset-0 hero-overlay"/>
-      <div className="relative max-w-7xl mx-auto px-5 md:px-8 pt-28 pb-20 w-full">
+    <section id="home" className="relative min-h-[100vh] md:min-h-[92vh] flex flex-col text-white overflow-hidden bg-[#0D1B2A]">
+      <div className="relative max-w-7xl mx-auto px-5 md:px-8 pt-28 pb-10 xl:pb-20 w-full flex-1 flex items-center">
         <div className="max-w-3xl">
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-5">
-            {v.h1a}<br/>
-            <span className="text-white/70">{v.h1b}</span>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] mb-5">
+            <span className="block text-balance">{v.h1a}</span>
+            <span className="block text-balance text-white/70">{v.h1b}</span>
           </h1>
-          <p className="text-base md:text-lg text-white/85 leading-relaxed max-w-2xl mb-8">
+          <p className="text-base md:text-lg text-white/85 leading-relaxed max-w-2xl text-pretty mb-8">
             {v.sub}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 mb-10">
@@ -127,6 +125,7 @@ const Hero = ({ onNav, variantKey = "empower" }) => {
           </div>
         </div>
       </div>
+      <HeroScenes/>
     </section>
   );
 };
@@ -297,9 +296,8 @@ const IndustryPanel = ({ ind }) => {
     <div key={ind.id}>
       <div className="relative overflow-hidden rounded-2xl p-7 md:p-10 mb-6 min-h-[220px] flex flex-col justify-end bg-[#0D1B2A] text-white">
         <IndustryScene sceneKey={INDUSTRY_SCENES[ind.id]}/>
-        <div className="absolute inset-0 bg-[#0D1B2A]/55" aria-hidden="true"/>
-        <div className="relative">
-          <h3 className="font-display text-3xl md:text-4xl font-bold leading-tight">{ind.name}</h3>
+        <div className="relative md:max-w-[50%]">
+          <h3 className="font-display text-3xl lg:text-4xl font-bold leading-tight text-balance">{ind.name.replace(/ ·/g, '\u00a0·')}</h3>
           <p className="text-white/75 mt-2 max-w-xl">{ind.hook}</p>
         </div>
       </div>
