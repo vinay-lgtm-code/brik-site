@@ -259,6 +259,22 @@ const HowItWorks = () => {
 const Industries = () => {
   const [active, setActive] = React.useState(INDUSTRIES[0].id);
   const ind = INDUSTRIES.find(x => x.id === active);
+  const onTabKeyDown = (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const last = INDUSTRIES.length - 1;
+    const at = INDUSTRIES.findIndex(x => x.id === active);
+    const next = {
+      ArrowLeft: at === 0 ? last : at - 1,
+      ArrowRight: at === last ? 0 : at + 1,
+      Home: 0,
+      End: last,
+    }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    const { id } = INDUSTRIES[next];
+    setActive(id);
+    document.getElementById(`industry-tab-${id}`)?.focus();
+  };
   return (
     <section id="industries" className="py-20 md:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-5 md:px-8">
@@ -271,23 +287,31 @@ const Industries = () => {
           </p>
         </div>
 
-        <div className="overflow-x-auto no-scrollbar -mx-5 px-5 mb-8">
-          <div className="flex gap-2 min-w-max" role="tablist">
-            {INDUSTRIES.map(i => {
-              const Ic = I[i.iconKey];
-              return (
-                <button key={i.id} role="tab" aria-selected={active===i.id} className="tab inline-flex items-center gap-2"
-                        data-active={active===i.id}
-                        onClick={()=>setActive(i.id)}>
-                  <Ic size={16}/>
-                  {i.name}
-                </button>
-              );
-            })}
-          </div>
+        <div className="md:hidden mb-8">
+          <label htmlFor="industry-select" className="block text-sm font-semibold text-[#0D1B2A] mb-2">Your industry</label>
+          <select id="industry-select" className="field" value={active} onChange={(e)=>setActive(e.target.value)}>
+            {INDUSTRIES.map(i => (<option key={i.id} value={i.id}>{i.name}</option>))}
+          </select>
+        </div>
+        <div className="hidden md:flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Industries" onKeyDown={onTabKeyDown}>
+          {INDUSTRIES.map(i => {
+            const Ic = I[i.iconKey];
+            return (
+              <button key={i.id} id={`industry-tab-${i.id}`} type="button" role="tab"
+                      aria-selected={active===i.id} aria-controls="industry-panel" tabIndex={active===i.id ? 0 : -1}
+                      className="tab inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#04754f]"
+                      data-active={active===i.id}
+                      onClick={()=>setActive(i.id)}>
+                <Ic size={16}/>
+                {i.name}
+              </button>
+            );
+          })}
         </div>
 
-        <IndustryPanel ind={ind}/>
+        <div id="industry-panel" role="tabpanel" aria-label={ind.name}>
+          <IndustryPanel ind={ind}/>
+        </div>
       </div>
     </section>
   );
@@ -329,29 +353,55 @@ const IndustryPanel = ({ ind }) => {
         </div>
       </div>
 
-      <div>
-        <h4 className="font-display text-2xl font-bold text-[#0D1B2A] mb-6">Workflows we would automate first</h4>
-        <div className="grid md:grid-cols-2 gap-4">
-          {ind.workflows.map((w)=>(
-            <div key={w.title} className="wf p-5">
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 md:gap-3 mb-3">
-                <h5 className="font-display font-bold text-[#0D1B2A] leading-snug">{w.title}</h5>
-                <span className="text-sm font-semibold text-[#04754f] md:text-right md:shrink-0">{w.impact}</span>
+      <WorkflowList key={ind.id} workflows={ind.workflows}/>
+    </div>
+  );
+};
+
+const WORKFLOW_PREVIEW_COUNT = 3;
+
+const WorkflowList = ({ workflows }) => {
+  const [expanded, setExpanded] = React.useState(false);
+  const toggleRef = React.useRef(null);
+  const wasExpanded = React.useRef(false);
+
+  // Collapsing removes the cards above the button, so keep the button on screen.
+  React.useLayoutEffect(() => {
+    if (wasExpanded.current && !expanded) toggleRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    wasExpanded.current = expanded;
+  }, [expanded]);
+
+  const visible = expanded ? workflows : workflows.slice(0, WORKFLOW_PREVIEW_COUNT);
+  return (
+    <div>
+      <h4 className="font-display text-2xl font-bold text-[#0D1B2A] mb-6">Workflows we would automate first</h4>
+      <div id="industry-workflows" className="grid md:grid-cols-2 gap-4">
+        {visible.map((w)=>(
+          <div key={w.title} className="wf p-5">
+            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 md:gap-3 mb-3">
+              <h5 className="font-display font-bold text-[#0D1B2A] leading-snug">{w.title}</h5>
+              <span className="text-sm font-semibold text-[#04754f] md:text-right">{w.impact}</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="rounded-lg border border-[#0D1B2A]/10 bg-[#F8F9FA] p-3">
+                <div className="text-xs font-semibold text-[#0D1B2A]/60 mb-1">Today, manually</div>
+                <p className="text-xs text-[#0D1B2A]/75 leading-relaxed">{w.manual}</p>
               </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-lg border border-[#0D1B2A]/10 bg-[#F8F9FA] p-3">
-                  <div className="text-xs font-semibold text-[#0D1B2A]/60 mb-1">Today, manually</div>
-                  <p className="text-xs text-[#0D1B2A]/75 leading-relaxed">{w.manual}</p>
-                </div>
-                <div className="rounded-lg border border-[#3A86FF]/20 bg-[#3A86FF]/5 p-3">
-                  <div className="text-xs font-semibold text-[#0a3a8a] mb-1">With Brik agents</div>
-                  <p className="text-xs text-[#0D1B2A]/85 leading-relaxed">{w.agent}</p>
-                </div>
+              <div className="rounded-lg border border-[#06D6A0]/30 bg-[#06D6A0]/10 p-3">
+                <div className="text-xs font-semibold text-[#04754f] mb-1">With Brik agents</div>
+                <p className="text-xs text-[#0D1B2A]/85 leading-relaxed">{w.agent}</p>
               </div>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
+      {workflows.length > WORKFLOW_PREVIEW_COUNT && (
+        <button ref={toggleRef} type="button" aria-expanded={expanded} aria-controls="industry-workflows"
+                onClick={()=>setExpanded(x=>!x)}
+                className="mt-6 w-full md:w-auto rounded-xl border border-[#0D1B2A]/20 px-5 py-3 text-sm font-semibold text-[#0D1B2A] transition hover:bg-[#0D1B2A]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#04754f]">
+          {expanded ? 'Show fewer' : `Show all ${workflows.length} workflows`}
+        </button>
+      )}
     </div>
   );
 };
