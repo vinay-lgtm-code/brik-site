@@ -86,34 +86,48 @@
   const analyticsAllowed = ANALYTICS_HOSTS.has(host);
 
   // ---------- Microsoft Clarity (brik.ai only) ----------
+  // Uses the official @microsoft/clarity package, copied into /vendor/clarity
+  // by `pnpm vendor:clarity` because this site has no bundler.
+  let clarity = null; // Promise of the package's default export
   let clarityStarted = false;
+  let clarityWanted = false; // latest consent choice, applied once loaded
 
-  const setClarityConsent = (granted) => {
-    if (!window.clarity) return;
-    window.clarity('consentv2', {
-      ad_Storage: 'denied',
-      analytics_Storage: granted ? 'granted' : 'denied',
-    });
+  const loadClarity = () => {
+    clarity ||= import('/vendor/clarity/index.js').then((module) => module.default);
+    return clarity;
   };
+
+  const consentOptions = (granted) => ({
+    ad_Storage: 'denied',
+    analytics_Storage: granted ? 'granted' : 'denied',
+  });
 
   const startClarity = () => {
     if (!CLARITY_HOSTS.has(host)) return;
-    if (!clarityStarted) {
-      clarityStarted = true;
-      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", CLARITY_PROJECT_ID);
-    } else {
-      // Accepted again after declining on this same page.
-      window.clarity('start');
-    }
-    setClarityConsent(true);
+    clarityWanted = true;
+    loadClarity().then((Clarity) => {
+      if (!clarityWanted) return; // declined while the package was loading
+      if (!clarityStarted) {
+        clarityStarted = true;
+        Clarity.init(CLARITY_PROJECT_ID);
+      } else {
+        // Accepted again after declining on this same page. The package has
+        // no wrapper for start/stop, so call the Clarity API directly.
+        window.clarity('start');
+      }
+      Clarity.consentV2(consentOptions(true));
+    }).catch(reportConfigurationError);
   };
 
   const stopClarity = () => {
+    clarityWanted = false;
     if (!clarityStarted) return;
-    // Denied consent only switches Clarity to cookieless mode and clears its
-    // cookies; 'stop' is what actually ends recording and data collection.
-    setClarityConsent(false);
-    window.clarity('stop');
+    loadClarity().then((Clarity) => {
+      // Denied consent only switches Clarity to cookieless mode and clears its
+      // cookies; 'stop' is what actually ends recording and data collection.
+      Clarity.consentV2(consentOptions(false));
+      window.clarity('stop');
+    }).catch(reportConfigurationError);
   };
 
   // ---------- Consent ----------
