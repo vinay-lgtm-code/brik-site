@@ -43,7 +43,7 @@ const Header = ({ activeSection, onNav }) => {
                onClick={(e)=>{e.preventDefault(); onNav(l.id);}}
                className={`px-3 py-2 text-sm font-medium rounded-lg whitespace-nowrap transition ${
                  scrolled
-                   ? `${activeSection===l.id ? 'text-[#0D1B2A]' : 'text-[#0D1B2A]/70 hover:text-[#0D1B2A]'} hover:bg-black/5`
+                   ? `${activeSection===l.id ? 'text-[#0D1B2A]' : 'text-[#0D1B2A]/75 hover:text-[#0D1B2A]'} hover:bg-black/5`
                    : `${activeSection===l.id ? 'text-white' : 'text-white/75 hover:text-white'} hover:bg-white/10`
                }`}>
               {l.label}
@@ -62,7 +62,7 @@ const Header = ({ activeSection, onNav }) => {
       {open && (
         <div className="md:hidden bg-white border-t border-black/10 px-5 py-3">
           {links.map(l => (
-            <a key={l.id} href={`#${l.id}`} onClick={(e)=>{e.preventDefault(); onNav(l.id); setOpen(false);}} className="block py-2.5 text-[#0D1B2A]/80 font-medium">{l.label}</a>
+            <a key={l.id} href={`#${l.id}`} onClick={(e)=>{e.preventDefault(); onNav(l.id); setOpen(false);}} className="block py-2.5 text-[#0D1B2A]/75 font-medium">{l.label}</a>
           ))}
           <button onClick={()=>{onNav('audit'); setOpen(false);}} className="mt-2 w-full btn-green px-4 py-3 rounded-xl text-sm flex items-center justify-center gap-2">
             Free live build in 45 mins <I.ArrowRight size={16}/>
@@ -76,9 +76,9 @@ const Header = ({ activeSection, onNav }) => {
 // ---------- Hero ----------
 const HERO_VARIANTS = {
   empower: {
-    h1a: "Get your team's week\u00a0back",
-    h1b: "from admin work that never ends.",
-    sub: "Brik redesigns your business processes and builds the AI agents that run them. The result is shorter cycle times, fewer handoffs, and teams freed from repeat work.",
+    h1a: "Bring us a manual process.",
+    h1b: "Leave with a working example in 45\u00a0minutes",
+    sub: "On a free call, tell us what slows your team down and we build an example of the fix. It's yours to keep. If you want more, we redesign the process and build the AI agents that run it.",
     primary: "Free live build in 45 mins",
     secondary: "See workflows for your industry",
   },
@@ -98,35 +98,84 @@ const HERO_VARIANTS = {
   },
 };
 
+// A sample of what a live build produces, shown in the hero. Example data only.
+const LIVE_BUILD_FLAGS = [
+  { clause: "§7.2 Limitation of liability", draft: "No cap on the vendor's liability", standard: "Capped at 12 months of fees" },
+  { clause: "§11.4 Renewal", draft: "Renews for 24 months unless cancelled 90 days ahead", standard: "12 months, 30 days' notice" },
+  { clause: "§14.1 Governing law", draft: "Delaware", standard: "Washington" },
+];
+
+const LiveBuildExample = () => (
+  <figure className="rounded-2xl border border-white/10 bg-[#142436]" aria-label="Example of a live build: a contract review skill">
+    <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3 text-xs">
+      <span className="text-white/60">Example live build</span>
+      <span className="inline-flex items-center gap-2 font-medium text-[#06D6A0]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#06D6A0]" aria-hidden="true"/>Yours to keep
+      </span>
+    </div>
+    <div className="p-5">
+      <div className="font-display text-lg font-semibold">Contract review skill</div>
+      <p className="mt-1 text-sm text-white/60">Checks a vendor agreement against your firm's standard terms</p>
+      <div className="mt-4 flex items-center gap-3 rounded-lg border border-white/10 px-3 py-2.5 text-sm">
+        <I.Doc size={16} className="shrink-0 text-white/60"/>
+        <span className="truncate">Northwind_MSA_v3.pdf</span>
+        <span className="ml-auto shrink-0 text-xs text-white/60 tabular-nums">18 pages</span>
+      </div>
+      <div className="mt-4 flex items-center gap-2 text-sm text-white/75">
+        <I.Check size={16} className="shrink-0 text-[#06D6A0]"/>14 clauses match your standard
+      </div>
+      <ul className="mt-3 space-y-2">
+        {LIVE_BUILD_FLAGS.map((f, i) => (
+          <li key={f.clause} className={`rounded-lg border border-white/10 p-3 ${i > 0 ? 'hidden sm:block' : ''}`}>
+            <div className="flex items-center gap-2 text-sm font-medium">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F5B544]" aria-hidden="true"/>{f.clause}
+            </div>
+            <dl className="mt-2 grid grid-cols-[4.5rem_1fr] gap-x-3 gap-y-1 pl-3.5 text-xs leading-relaxed">
+              <dt className="text-white/60">Draft</dt><dd className="text-white/75">{f.draft}</dd>
+              <dt className="text-white/60">Standard</dt><dd className="text-white/75">{f.standard}</dd>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-white/10 px-5 py-3 text-xs text-white/60">
+      <span>Changes drafted as a redline</span>
+      <span>Waiting for attorney review</span>
+    </figcaption>
+  </figure>
+);
+
 const Hero = ({ onNav, variantKey = "empower" }) => {
   const v = HERO_VARIANTS[variantKey] || HERO_VARIANTS.empower;
   return (
-    <section id="home" className="relative min-h-[100vh] md:min-h-[92vh] flex flex-col text-white overflow-hidden bg-[#0D1B2A]">
-      <div className="relative max-w-7xl mx-auto px-5 md:px-8 pt-28 pb-10 xl:pb-20 w-full flex-1 flex items-center">
-        <div className="max-w-3xl">
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] mb-5">
+    <section id="home" className="relative flex flex-col text-white overflow-hidden bg-[#0D1B2A] lg:min-h-[92vh]">
+      <div className="relative max-w-7xl mx-auto px-5 md:px-8 pt-28 md:pt-32 pb-16 md:pb-20 w-full flex-1 grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="lg:col-span-7">
+          <h1 className="font-display text-4xl sm:text-5xl xl:text-6xl font-semibold leading-[1.05] mb-5">
             <span className="block text-balance">{v.h1a}</span>
-            <span className="block text-balance text-white/70">{v.h1b}</span>
+            <span className="block text-balance text-white/75">{v.h1b}</span>
           </h1>
-          <p className="text-base md:text-lg text-white/85 leading-relaxed max-w-2xl text-pretty mb-8">
+          <p className="text-base md:text-lg text-white/75 leading-relaxed max-w-2xl text-pretty mb-8">
             {v.sub}
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 mb-10">
-            <button onClick={()=>onNav('audit')} className="btn-green px-6 py-4 rounded-xl text-base inline-flex items-center justify-center gap-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-8">
+            <button onClick={()=>onNav('audit')} className="btn-green px-6 py-4 rounded-xl text-base inline-flex items-center justify-center gap-2 whitespace-nowrap">
               {v.primary} <I.ArrowRight size={18}/>
             </button>
-            <button onClick={()=>onNav('industries')} className="btn-outline px-6 py-4 rounded-xl text-base inline-flex items-center justify-center gap-2">
+            <button onClick={()=>onNav('industries')} className="btn-outline px-6 py-4 rounded-xl text-base inline-flex items-center justify-center gap-2 whitespace-nowrap">
               {v.secondary} <I.ArrowDown size={16}/>
             </button>
           </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/80">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/75">
             <span className="inline-flex items-center gap-2"><I.Check size={16} className="tick"/> Founded by Google &amp; Meta engineers</span>
-            <span className="inline-flex items-center gap-2"><I.Pin size={16} className="tick"/> Based in Seattle, WA</span>
+            <span className="inline-flex items-center gap-2"><I.Pin size={16} className="tick"/> Based in the Seattle area</span>
             <span className="inline-flex items-center gap-2"><I.Map size={16} className="tick"/> Clients in the US, UK, and Europe</span>
           </div>
         </div>
+        <div className="lg:col-span-5">
+          <LiveBuildExample/>
+        </div>
       </div>
-      <HeroScenes/>
     </section>
   );
 };
@@ -142,16 +191,16 @@ const Problem = () => {
     <section className="py-20 md:py-28">
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <div className="max-w-3xl mb-14">
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight">
+          <h2 className="font-display text-3xl md:text-5xl font-semibold text-[#0D1B2A] leading-tight">
             Your business runs on manual work.<br/>
-            <span className="text-[#0D1B2A]/55">Most of it never needed to be manual.</span>
+            <span className="text-[#0D1B2A]/60">Most of it never needed to be manual</span>
           </h2>
         </div>
         <div className="grid md:grid-cols-3 gap-10">
           {points.map(p => (
             <div key={p.h} className="border-t border-[#0D1B2A]/15 pt-6">
-              <h3 className="font-display font-bold text-xl text-[#0D1B2A] mb-2 leading-snug">{p.h}</h3>
-              <p className="text-[#0D1B2A]/70 leading-relaxed">{p.b}</p>
+              <h3 className="font-display font-semibold text-xl text-[#0D1B2A] mb-2 leading-snug">{p.h}</h3>
+              <p className="text-[#0D1B2A]/75 leading-relaxed">{p.b}</p>
             </div>
           ))}
         </div>
@@ -183,38 +232,27 @@ const ProcessRedesign = ({ onNav }) => {
         <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
           <div className="md:col-span-5">
             <p className="text-sm font-semibold tracking-wide text-[#06D6A0]">Process and team design</p>
-            <h2 id="process-design-title" className="font-display text-3xl md:text-5xl font-bold leading-tight mt-3 text-balance">
-              Great automation sometimes starts with rethinking how teams work.
+            <h2 id="process-design-title" className="font-display text-3xl md:text-5xl font-semibold leading-tight mt-3 text-balance">
+              Great automation sometimes starts with rethinking how teams work
             </h2>
           </div>
-          <div className="md:col-span-7 space-y-4 text-white/80 leading-relaxed">
+          <div className="md:col-span-7 md:pt-9 text-white/75 leading-relaxed">
             <p className="text-lg">
               If approvals stall, handoffs multiply, or ownership is unclear, an AI agent can just speed up the friction. Brik maps how work actually moves, then helps your team simplify the process and clarify responsibilities before we automate.
             </p>
-            <p>
-              AI can also connect data across teams and point solutions—bringing sales, operations, finance, and service into one shared context so leaders can make decisions with the whole picture.
-            </p>
-            <p>
-              Changes to roles or team boundaries can be sensitive. We involve affected people early, make the reasons and trade-offs explicit, and agree where human judgment and sign-off remain. We do not assume a reorganization is always needed.
-            </p>
           </div>
-        </div>
-
-        <div className="mt-10 md:mt-12">
-          <SharedContextVisual/>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 mt-12 md:mt-16">
           {outcomes.map((item) => (
             <article key={item.title} className="border-t border-white/20 pt-5">
-              <h3 className="font-display text-lg font-bold text-white mb-2">{item.title}</h3>
-              <p className="text-sm leading-relaxed text-white/65">{item.body}</p>
+              <h3 className="font-display text-lg font-semibold text-white mb-2">{item.title}</h3>
+              <p className="text-sm leading-relaxed text-white/75">{item.body}</p>
             </article>
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5 border-t border-white/15 pt-6">
-          <p className="max-w-2xl text-sm leading-relaxed text-white/65">Start by understanding the process. Then decide together what should change—and what should be automated.</p>
+        <div className="mt-10">
           <button type="button" onClick={() => onNav('audit')} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#06D6A0] px-5 py-3 text-sm font-semibold text-[#062b22] transition-colors hover:bg-[#0bdfa9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D1B2A]">
             Free live build in 45 mins <I.ArrowRight size={16}/>
           </button>
@@ -236,16 +274,16 @@ const HowItWorks = () => {
     <section id="how" className="py-20 md:py-28 bg-[#F0F0F0]">
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <div className="max-w-3xl mb-14">
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight">
-            From live build to automation in <span className="text-[#04754f]">90 days</span>.
+          <h2 className="font-display text-3xl md:text-5xl font-semibold text-[#0D1B2A] leading-tight">
+            From live build to automation in <span className="text-[#04754f]">90 days</span>
           </h2>
         </div>
         <div className="grid md:grid-cols-4 gap-8">
           {steps.map((s,i)=>(
             <div key={s.t} className="border-t border-[#0D1B2A]/15 pt-6">
-              <span className="font-display text-sm font-bold text-[#04754f]">0{i+1}</span>
-              <h3 className="font-display font-bold text-lg text-[#0D1B2A] mt-3 mb-2 leading-snug">{s.t}</h3>
-              <p className="text-sm text-[#0D1B2A]/70 leading-relaxed">{s.b}</p>
+              <span className="font-display text-sm font-semibold text-[#04754f]">0{i+1}</span>
+              <h3 className="font-display font-semibold text-lg text-[#0D1B2A] mt-3 mb-2 leading-snug">{s.t}</h3>
+              <p className="text-sm text-[#0D1B2A]/75 leading-relaxed">{s.b}</p>
             </div>
           ))}
         </div>
@@ -278,10 +316,10 @@ const Industries = () => {
     <section id="industries" className="py-20 md:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <div className="max-w-3xl mb-10">
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight mb-3">
-            Automation built for <span className="text-[#0D1B2A]/55">how your industry works.</span>
+          <h2 className="font-display text-3xl md:text-5xl font-semibold text-[#0D1B2A] leading-tight mb-3">
+            Automation built for <span className="text-[#0D1B2A]/60">how your industry works</span>
           </h2>
-          <p className="text-[#0D1B2A]/70 text-lg leading-relaxed">
+          <p className="text-[#0D1B2A]/75 text-lg leading-relaxed">
             Pick your industry to see which workflows we would automate first.
           </p>
         </div>
@@ -322,16 +360,16 @@ const IndustryPanel = ({ ind }) => {
       <div className="relative overflow-hidden rounded-2xl p-7 md:p-10 mb-6 min-h-[220px] flex flex-col justify-end bg-[#0D1B2A] text-white">
         <IndustryScene sceneKey={INDUSTRY_SCENES[ind.id]}/>
         <div className="relative md:max-w-[50%]">
-          <h3 className="font-display text-3xl lg:text-4xl font-bold leading-tight text-balance">{ind.name.replace(/ ·/g, '\u00a0·')}</h3>
+          <h3 className="font-display text-3xl lg:text-4xl font-semibold leading-tight text-balance">{ind.name.replace(/ ·/g, '\u00a0·')}</h3>
           <p className="text-white/75 mt-2 max-w-xl">{ind.hook}</p>
         </div>
       </div>
 
       <div className="grid md:grid-cols-3 gap-6 mb-10">
         <div className="md:col-span-1">
-          <h4 className="font-display text-2xl font-bold text-[#0D1B2A] leading-tight">How AI is changing {ind.name}</h4>
+          <h4 className="font-display text-2xl font-semibold text-[#0D1B2A] leading-tight">How AI is changing {ind.name}</h4>
         </div>
-        <div className="md:col-span-2 space-y-4 text-[#0D1B2A]/80 leading-relaxed">
+        <div className="md:col-span-2 space-y-4 text-[#0D1B2A]/75 leading-relaxed">
           {ind.narrative.map((p,i)=>(<p key={i}>{p}</p>))}
         </div>
       </div>
@@ -339,13 +377,13 @@ const IndustryPanel = ({ ind }) => {
       <div className="border-t border-[#0D1B2A]/10 mb-10"/>
 
       <div className="mb-12">
-        <h4 className={`font-display text-2xl font-bold text-[#0D1B2A] ${ind.practiceNote ? 'mb-2' : 'mb-6'}`}>What this looks like in practice</h4>
-        {ind.practiceNote && <p className="text-sm text-[#0D1B2A]/70 mb-6">{ind.practiceNote}</p>}
+        <h4 className={`font-display text-2xl font-semibold text-[#0D1B2A] ${ind.practiceNote ? 'mb-2' : 'mb-6'}`}>What this looks like in practice</h4>
+        {ind.practiceNote && <p className="text-sm text-[#0D1B2A]/75 mb-6">{ind.practiceNote}</p>}
         <div className="grid md:grid-cols-3 gap-8">
           {ind.winners.map((w)=>(
             <div key={w.title} className="border-t border-[#0D1B2A]/15 pt-5">
-              <h5 className="font-display font-bold text-[#0D1B2A] text-lg leading-snug mb-2">{w.title}</h5>
-              <p className="text-sm text-[#0D1B2A]/70 leading-relaxed">{w.body}</p>
+              <h5 className="font-display font-semibold text-[#0D1B2A] text-lg leading-snug mb-2">{w.title}</h5>
+              <p className="text-sm text-[#0D1B2A]/75 leading-relaxed">{w.body}</p>
             </div>
           ))}
         </div>
@@ -373,12 +411,12 @@ const WorkflowList = ({ workflows }) => {
   const visible = expanded ? workflows : workflows.slice(0, WORKFLOW_PREVIEW_COUNT + 1);
   return (
     <div>
-      <h4 className="font-display text-2xl font-bold text-[#0D1B2A] mb-6">Workflows we would automate first</h4>
+      <h4 className="font-display text-2xl font-semibold text-[#0D1B2A] mb-6">Workflows we would automate first</h4>
       <div id="industry-workflows" className="grid md:grid-cols-2 gap-4">
         {visible.map((w, i)=>(
           <div key={w.title} className={`wf p-5 ${!expanded && i >= WORKFLOW_PREVIEW_COUNT ? 'hidden md:block' : ''}`}>
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 md:gap-3 mb-3">
-              <h5 className="font-display font-bold text-[#0D1B2A] leading-snug">{w.title}</h5>
+              <h5 className="font-display font-semibold text-[#0D1B2A] leading-snug">{w.title}</h5>
               <span className="text-sm font-semibold text-[#04754f] md:text-right">{w.impact}</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -388,7 +426,7 @@ const WorkflowList = ({ workflows }) => {
               </div>
               <div className="rounded-lg border border-[#06D6A0]/30 bg-[#06D6A0]/10 p-3">
                 <div className="text-xs font-semibold text-[#04754f] mb-1">With Brik agents</div>
-                <p className="text-xs text-[#0D1B2A]/85 leading-relaxed">{w.agent}</p>
+                <p className="text-xs text-[#0D1B2A]/75 leading-relaxed">{w.agent}</p>
               </div>
             </div>
           </div>
@@ -412,11 +450,11 @@ const About = () => {
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <div className="grid md:grid-cols-12 gap-10 items-start">
           <div className="md:col-span-7">
-            <h2 className="font-display text-3xl md:text-5xl font-bold leading-tight mb-6">
-              Built by engineers.<br/>Based in <span className="text-[#06D6A0]">Seattle</span>.
+            <h2 className="font-display text-3xl md:text-5xl font-semibold leading-tight mb-6">
+              Built by engineers.<br/>Based near <span className="text-[#06D6A0]">Seattle</span>
             </h2>
-            <div className="space-y-4 text-white/80 leading-relaxed text-lg max-w-2xl">
-              <p>Brik was founded by engineers from Google and Meta who spent years building AI systems used by billions of people. We are based in Seattle, and we started Brik because too many businesses still handle work by hand that existing software could automate in minutes, from dental offices and brokerages to law firms, logistics operators, and machine shops, in every market we serve.</p>
+            <div className="space-y-4 text-white/75 leading-relaxed text-lg max-w-2xl">
+              <p>Brik was founded by engineers from Google and Meta who spent years building AI systems used by billions of people. We are based in the Seattle area, and we started Brik because too many businesses still handle work by hand that existing software could automate in minutes, from dental offices and brokerages to law firms, logistics operators, and machine shops, in every market we serve.</p>
               <p>We build, deploy, and run the AI agents ourselves. <span className="text-white">Each one has to save you time and money, or we have not done our job.</span></p>
             </div>
           </div>
@@ -433,7 +471,7 @@ const About = () => {
                   <I.Check size={18} className="tick mt-1 shrink-0"/>
                   <div>
                     <div className="font-display font-semibold">{t}</div>
-                    <div className="text-white/65 text-sm leading-relaxed">{b}</div>
+                    <div className="text-white/75 text-sm leading-relaxed">{b}</div>
                   </div>
                 </li>
               ))}
@@ -446,9 +484,9 @@ const About = () => {
 };
 
 const REGULATED_PRACTICES = [
-  ["Map the workflow.", "We map how work moves through your business, the software your team uses, and the handoffs that slow things down."],
-  ["Clarify review points.", "We work with your team to identify which steps need human review or approval before automating a workflow."],
-  ["Prioritize practical opportunities.", "We rank candidate workflows by feasibility and effort so your team can decide what to pursue."],
+  ["Map the workflow", "We map how work moves through your business, the software your team uses, and the handoffs that slow things down."],
+  ["Clarify review points", "We work with your team to identify which steps need human review or approval before automating a workflow."],
+  ["Prioritize practical opportunities", "We rank candidate workflows by feasibility and effort so your team can decide what to pursue."],
 ];
 
 const Compliance = () => (
@@ -456,7 +494,7 @@ const Compliance = () => (
     <div className="max-w-7xl mx-auto px-5 md:px-8">
       <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
         <div className="md:col-span-5">
-          <h2 id="compliance-title" className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight mb-4">Built for regulated work.</h2>
+          <h2 id="compliance-title" className="font-display text-3xl md:text-5xl font-semibold text-[#0D1B2A] leading-tight mb-4">Built for regulated work</h2>
           <p className="text-[#0D1B2A]/75 text-lg leading-relaxed">For regulated workflows, we map the systems, handoffs and approval points before we automate. Your team can use that map to assess where automation may fit.</p>
         </div>
         <div className="md:col-span-7">
@@ -466,7 +504,7 @@ const Compliance = () => (
                 <I.Check size={18} className="text-[#04754f] mt-1 shrink-0"/>
                 <div>
                   <div className="font-display font-semibold text-[#0D1B2A]">{title}</div>
-                  <p className="text-[#0D1B2A]/70 text-sm leading-relaxed mt-1">{body}</p>
+                  <p className="text-[#0D1B2A]/75 text-sm leading-relaxed mt-1">{body}</p>
                 </div>
               </li>
             ))}
@@ -530,7 +568,7 @@ const Faqs = ({ onNav }) => (
     <div className="max-w-7xl mx-auto px-5 md:px-8">
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
         <div className="lg:col-span-4 flex flex-col items-start gap-6">
-          <h2 id="faq-title" className="font-display text-3xl md:text-4xl font-bold leading-tight text-[#0D1B2A]">Frequently asked questions</h2>
+          <h2 id="faq-title" className="font-display text-3xl md:text-4xl font-semibold leading-tight text-[#0D1B2A]">Frequently asked questions</h2>
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={() => onNav('how')} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#0D1B2A] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#142436] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#04754f] focus-visible:ring-offset-2">
               How it works <I.ArrowRight size={16}/>
@@ -544,11 +582,11 @@ const Faqs = ({ onNav }) => (
           {FAQ_ITEMS.map((item) => (
             <details key={item.question} className="faq-item border-b border-[#0D1B2A]/15">
               <summary className="faq-summary flex min-h-14 cursor-pointer items-center justify-between gap-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#04754f]">
-                <span className="font-sans text-base md:text-lg font-medium text-[#0D1B2A] text-pretty">{item.question}</span>
+                <span className="text-base md:text-lg font-medium text-[#0D1B2A] text-pretty">{item.question}</span>
                 <I.ArrowDown size={18} className="faq-chevron shrink-0 text-[#04754f]"/>
               </summary>
               <div className="pb-5 pr-8 md:pr-12">
-                <p className="max-w-2xl text-sm md:text-base leading-relaxed text-[#0D1B2A]/70">{item.answer}</p>
+                <p className="max-w-2xl text-sm md:text-base leading-relaxed text-[#0D1B2A]/75">{item.answer}</p>
               </div>
             </details>
           ))}
@@ -568,6 +606,7 @@ const INDUSTRY_OPTIONS = [
   'Medical & Dental Practice',
   'Aerospace',
   'Real Estate & Property Management',
+  'IT Service Providers',
   'Other',
 ];
 
@@ -621,8 +660,8 @@ const AuditForm = () => {
           <div className="inline-flex w-16 h-16 rounded-2xl bg-[#0D1B2A] text-[#06D6A0] items-center justify-center mb-5">
             <I.Check size={32}/>
           </div>
-          <h2 className="font-display text-3xl md:text-5xl font-bold mb-4 leading-tight">Got it, {form.name.split(' ')[0] || 'there'}.</h2>
-          <p className="text-lg text-[#0D1B2A]/85 leading-relaxed mb-2">Your live build request is in. We&apos;ll reach out to <span className="font-semibold">{form.email}</span> within 24 hours to schedule your 45-minute call.</p>
+          <h2 className="font-display text-3xl md:text-5xl font-semibold mb-4 leading-tight">Got it, {form.name.split(' ')[0] || 'there'}</h2>
+          <p className="text-lg text-[#0D1B2A]/75 leading-relaxed mb-2">Your live build request is in. We&apos;ll reach out to <span className="font-semibold">{form.email}</span> within 24 hours to schedule your 45-minute call.</p>
           <p className="text-[#0D1B2A]/75">Come with a problem you want solved. What we build is yours to keep.</p>
           <button onClick={()=>{setSubmitted(false); setForm({name:'',email:'',phone:'',company:'',industry:'',employees:'',task:'',referral:''});}} className="mt-8 text-sm font-semibold underline underline-offset-4">Submit another request</button>
         </div>
@@ -635,13 +674,13 @@ const AuditForm = () => {
       <div className="max-w-5xl mx-auto px-5 md:px-8">
         <div className="grid md:grid-cols-12 gap-8">
           <div className="md:col-span-5">
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-[#0D1B2A] leading-tight mb-5">
+            <h2 className="font-display text-3xl md:text-5xl font-semibold text-[#0D1B2A] leading-tight mb-5">
               Free live build <span className="text-[#04754f]">in&nbsp;45&nbsp;mins</span>
             </h2>
             <p className="text-[#0D1B2A]/75 leading-relaxed mb-6">
               Join a free 45-minute call and tell us what you&apos;re trying to solve. We&apos;ll build an example of the solution, and it&apos;s yours to keep. Depending on the problem, that could be:
             </p>
-            <ul className="space-y-3 text-sm text-[#0D1B2A]/80">
+            <ul className="space-y-3 text-sm text-[#0D1B2A]/75">
               {[
                 "A custom AI skill for a task your team repeats",
                 "A new app experience",
@@ -657,26 +696,26 @@ const AuditForm = () => {
             <form onSubmit={submit} className="card p-6 md:p-8 ph-no-capture" data-clarity-mask="True" noValidate>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="audit-name" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">Full name *</label>
+                  <label htmlFor="audit-name" className="block text-sm font-medium text-[#0D1B2A]/75 mb-1.5">Full name *</label>
                   <input id="audit-name" className={`field ${errors.name ? 'field-error' : ''}`} value={form.name} onChange={e=>set('name', e.target.value)} placeholder="Jane Smith"/>
                   {errors.name && <p className="text-xs text-[#E5484D] mt-1">{errors.name}</p>}
                 </div>
                 <div>
-                  <label htmlFor="audit-email" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">Email *</label>
+                  <label htmlFor="audit-email" className="block text-sm font-medium text-[#0D1B2A]/75 mb-1.5">Email *</label>
                   <input id="audit-email" className={`field ${errors.email ? 'field-error' : ''}`} value={form.email} onChange={e=>set('email', e.target.value)} placeholder="jane@company.com" type="email"/>
                   {errors.email && <p className="text-xs text-[#E5484D] mt-1">{errors.email}</p>}
                 </div>
                 <div>
-                  <label htmlFor="audit-phone" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">Phone</label>
+                  <label htmlFor="audit-phone" className="block text-sm font-medium text-[#0D1B2A]/75 mb-1.5">Phone</label>
                   <input id="audit-phone" className="field" value={form.phone} onChange={e=>set('phone', e.target.value)} placeholder="+44 20 7946 0000"/>
                 </div>
                 <div>
-                  <label htmlFor="audit-company" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">Company *</label>
+                  <label htmlFor="audit-company" className="block text-sm font-medium text-[#0D1B2A]/75 mb-1.5">Company *</label>
                   <input id="audit-company" className={`field ${errors.company ? 'field-error' : ''}`} value={form.company} onChange={e=>set('company', e.target.value)} placeholder="Acme Manufacturing"/>
                   {errors.company && <p className="text-xs text-[#E5484D] mt-1">{errors.company}</p>}
                 </div>
                 <div>
-                  <label htmlFor="audit-industry" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">Industry *</label>
+                  <label htmlFor="audit-industry" className="block text-sm font-medium text-[#0D1B2A]/75 mb-1.5">Industry *</label>
                   <select id="audit-industry" className={`field ${errors.industry ? 'field-error' : ''}`} value={form.industry} onChange={e=>set('industry', e.target.value)}>
                     <option value="">Select…</option>
                     {INDUSTRY_OPTIONS.map(o=>(<option key={o}>{o}</option>))}
@@ -684,7 +723,7 @@ const AuditForm = () => {
                   {errors.industry && <p className="text-xs text-[#E5484D] mt-1">{errors.industry}</p>}
                 </div>
                 <div>
-                  <label htmlFor="audit-employees" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">Employees *</label>
+                  <label htmlFor="audit-employees" className="block text-sm font-medium text-[#0D1B2A]/75 mb-1.5">Employees *</label>
                   <select id="audit-employees" className={`field ${errors.employees ? 'field-error' : ''}`} value={form.employees} onChange={e=>set('employees', e.target.value)}>
                     <option value="">Select…</option>
                     {['1-10','11-50','51-200','201-500','500+'].map(o=>(<option key={o}>{o}</option>))}
@@ -692,11 +731,11 @@ const AuditForm = () => {
                   {errors.employees && <p className="text-xs text-[#E5484D] mt-1">{errors.employees}</p>}
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor="audit-task" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">What are you trying to solve?</label>
+                  <label htmlFor="audit-task" className="block text-sm font-medium text-[#0D1B2A]/75 mb-1.5">What are you trying to solve?</label>
                   <textarea id="audit-task" className="field min-h-[110px] resize-y" value={form.task} onChange={e=>set('task', e.target.value)} placeholder="e.g., Our team spends 3 hours a day manually entering shipping data into our ERP..."/>
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor="audit-referral" className="block text-sm font-medium text-[#0D1B2A]/80 mb-1.5">How did you hear about us?</label>
+                  <label htmlFor="audit-referral" className="block text-sm font-medium text-[#0D1B2A]/75 mb-1.5">How did you hear about us?</label>
                   <select id="audit-referral" className="field" value={form.referral} onChange={e=>set('referral', e.target.value)}>
                     <option value="">Select…</option>
                     {['Google Search','Referral','LinkedIn','Event or conference','Other'].map(o=>(<option key={o}>{o}</option>))}
@@ -722,7 +761,7 @@ const Contact = () => (
   <section id="contact" className="py-12 md:py-16 bg-white">
     <div className="max-w-7xl mx-auto px-5 md:px-8 grid gap-8 lg:grid-cols-12 lg:items-center">
       <div className="lg:col-span-5">
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-[#0D1B2A] leading-tight mb-2">Prefer to talk first?</h2>
+        <h2 className="font-display text-2xl md:text-3xl font-semibold text-[#0D1B2A] leading-tight mb-2">Prefer to talk first?</h2>
         <p className="text-[#0D1B2A]/75 leading-relaxed max-w-md">Email or call, and an engineer will reply.</p>
       </div>
       <ul className="lg:col-span-7 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-[auto_auto_auto] lg:justify-between text-[#0D1B2A]">
@@ -744,8 +783,8 @@ const Contact = () => (
           <span className="mt-0.5 text-[#04754f]"><I.Pin size={20}/></span>
           <div>
             <div className="text-[#0D1B2A]/60 text-sm">Location</div>
-            <div className="font-semibold">Seattle, Washington</div>
-            <div className="text-[#0D1B2A]/70 text-sm mt-0.5 max-w-[14rem]">Working with clients in the US, UK, and Europe.</div>
+            <div className="font-semibold">Seattle area, Washington</div>
+            <div className="text-[#0D1B2A]/75 text-sm mt-0.5 max-w-[14rem]">Working with clients in the US, UK, and Europe.</div>
           </div>
         </li>
       </ul>
@@ -770,14 +809,14 @@ const Footer = ({ onNav }) => {
           <BrikLogo dark size="lg"/>
           <nav className="flex flex-wrap gap-x-6 gap-y-2">
             {links.map(l => (
-              <a key={l.id} href={`#${l.id}`} onClick={(e)=>{e.preventDefault(); onNav(l.id);}} className="text-sm text-white/70 hover:text-white transition">{l.label}</a>
+              <a key={l.id} href={`#${l.id}`} onClick={(e)=>{e.preventDefault(); onNav(l.id);}} className="text-sm text-white/75 hover:text-white transition">{l.label}</a>
             ))}
           </nav>
           <button onClick={()=>onNav('audit')} className="whitespace-nowrap btn-green px-5 py-3 rounded-xl text-sm inline-flex items-center gap-2 self-start md:self-auto">
             Free live build in 45 mins <I.ArrowRight size={16}/>
           </button>
         </div>
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-6 text-sm text-white/55">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-6 text-sm text-white/60">
           <div className="space-y-1">
             <div>© 2026 Legaci Labs, Inc. · Everett, WA</div>
             <div>Brik is a product of Legaci Labs, Inc.</div>
