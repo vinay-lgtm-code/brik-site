@@ -168,15 +168,15 @@ const INDUSTRIES = [
     ],
     winners: [
       {
-        title: "Excursions written up in the same shift.",
+        title: "Excursions written up in the same shift",
         body: "When a temperature alarm fires, an agent pulls the logger and WMS data for the affected lots and drafts the deviation record. QA reviews and decides."
       },
       {
-        title: "Trace requests answered from one place.",
+        title: "Trace requests answered from one place",
         body: "An agent builds a one-step-back, one-step-forward trace for any lot, with the source records attached."
       },
       {
-        title: "Audit evidence ready before the auditor arrives.",
+        title: "Audit evidence ready before the auditor arrives",
         body: "An agent collects SOP versions, training records and logs into an indexed pack for QA to check."
       }
     ],

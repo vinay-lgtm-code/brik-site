@@ -1,8 +1,5 @@
-// Looping stick-figure scenes shown beside or below text, never behind it.
-// Each scene animates on its own. The hero plays all five in 5-second slots (CSS hero-slot),
-// and each industry banner shows the scene that matches its sector.
-
-const SCENE_ORDER = ['office', 'logistics', 'hospital', 'law', 'factory'];
+// Looping stick-figure scenes shown beside text, never behind it.
+// Each industry banner shows the scene that matches its sector.
 
 const INDUSTRY_SCENES = {
   proservices: 'law',
@@ -13,7 +10,6 @@ const INDUSTRY_SCENES = {
   medical: 'hospital',
   aerospace: 'factory',
   realestate: 'office',
-  itservices: 'office',
   itservices: 'office',
 };
 
@@ -55,10 +51,6 @@ const StickSeated = ({ x, y, s = 1.4 }) => (
     <g transform="translate(4 -40)"><g className="type"><line x1="0" y1="0" x2="34" y2="16" /></g></g>
   </g>
 );
-
-// True inside the hero's tall right-hand panel, which shows only the right end of a scene
-// (about x 1000 and up). Every other box is wide and crops the top instead.
-const ScenePanelContext = React.createContext(false);
 
 // Without this, rotate and scale pivot on the SVG origin and fling small shapes across the scene.
 const SPIN_IN_PLACE = { transformBox: 'fill-box', transformOrigin: 'center' };
@@ -223,8 +215,7 @@ const SceneHospital = () => {
 
 const SceneLaw = () => {
   const accent = '#06D6A0';
-  // The panel has height to fill; a wide box would crop the beam off.
-  const beamY = React.useContext(ScenePanelContext) ? 320 : 540;
+  const beamY = 540;
   return (
     <SceneFrame accent={accent}>
       <g opacity="0.55">
@@ -341,82 +332,12 @@ const SceneFactory = () => {
   );
 };
 
-const SharedContextVisual = () => {
-  const teams = [
-    { name: 'Commercial', systems: 'CRM · pricing', icon: I.Cart },
-    { name: 'Operations', systems: 'ERP · inventory', icon: I.Workflow },
-    { name: 'Finance', systems: 'Accounting · cash flow', icon: I.Gauge },
-  ];
-
-  return (
-    <figure className="shared-context-visual rounded-2xl border border-white/10 bg-[#142436] p-4 md:p-6" aria-labelledby="shared-context-caption">
-      <div className="grid grid-cols-3 gap-2 md:gap-8">
-        {teams.map((team, index) => {
-          const TeamIcon = team.icon;
-          return (
-            <div key={team.name} className="flex min-w-0 flex-col items-center text-center">
-              <div className="shared-context-icon" aria-hidden="true"><TeamIcon size={28}/></div>
-              <p className="mt-2 text-sm font-semibold text-white">{team.name}</p>
-              <p className="text-sm leading-relaxed text-white/55">{team.systems}</p>
-              <div className="context-flow-rail" aria-hidden="true">
-                <span className={`context-data-pip context-data-pip-${index + 1}`}/>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <div className="rounded-xl border border-[#06D6A0]/30 bg-[#0D1B2A] px-4 py-4 md:px-6 md:py-5">
-        <div className="flex items-start gap-3">
-          <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#06D6A0]" aria-hidden="true"/>
-          <div>
-            <p className="font-display font-semibold text-white">Shared context</p>
-            <p className="text-sm leading-relaxed text-white/65">Linked records · common definitions · visible exceptions</p>
-          </div>
-        </div>
-      </div>
-      <figcaption id="shared-context-caption" className="mt-3 text-center text-sm leading-relaxed text-white/50">Commercial, operations, and finance signals come together so leaders can see how decisions affect the whole business.</figcaption>
-    </figure>
-  );
-};
-
 const SCENE_COMPONENTS = {
   office: SceneOffice,
   logistics: SceneLogistics,
   hospital: SceneHospital,
   law: SceneLaw,
   factory: SceneFactory,
-};
-
-// Matches the 1280px breakpoint in index.html where .hero-stage becomes a side panel.
-const HERO_PANEL_QUERY = '(min-width: 1280px)';
-
-const useHeroPanel = () => {
-  const [isPanel, setIsPanel] = React.useState(() => window.matchMedia(HERO_PANEL_QUERY).matches);
-  React.useEffect(() => {
-    const mq = window.matchMedia(HERO_PANEL_QUERY);
-    const onChange = () => setIsPanel(mq.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-  return isPanel;
-};
-
-const HeroScenes = () => {
-  const isPanel = useHeroPanel();
-  return (
-    <ScenePanelContext.Provider value={isPanel}>
-      <div className="hero-stage" aria-hidden="true">
-        {SCENE_ORDER.map((key, i) => {
-          const Scene = SCENE_COMPONENTS[key];
-          return (
-            <div key={key} className="hero-scene-layer" style={{ animationDelay: `${i * 5}s` }}>
-              <Scene />
-            </div>
-          );
-        })}
-      </div>
-    </ScenePanelContext.Provider>
-  );
 };
 
 const IndustryScene = ({ sceneKey }) => {
@@ -428,4 +349,4 @@ const IndustryScene = ({ sceneKey }) => {
   );
 };
 
-Object.assign(window, { HeroScenes, IndustryScene, INDUSTRY_SCENES, SharedContextVisual });
+Object.assign(window, { IndustryScene, INDUSTRY_SCENES });
